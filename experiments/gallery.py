@@ -72,7 +72,8 @@ def main():
                     caption = f"{score:.3f}     {caption}"
                 chosen = entry["selected"] == "1"
                 if chosen:
-                    (selected / filename).write_bytes(data)
+                    # Publish one-line SVGs and preserve the measured byte count.
+                    (selected / filename).write_bytes(data.replace(b"\n", b" "))
                     pen.rectangle(
                         (x - 4, y - 4, x + TILE + 3, y + TILE + 3), outline=ACCENT, width=3
                     )
