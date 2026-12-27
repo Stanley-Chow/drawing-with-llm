@@ -4,6 +4,7 @@
 /models/
 /runs/
 *.gguf
+!/results/qwen/drawing-lora.gguf
 *.safetensors
 *.onnx
 __pycache__/

@@ -39,23 +39,42 @@ def complete_svg(body: str, *, truncated: bool = False) -> str:
 
 
 class Qwen:
-    """Generate a scene program, constrained SVG, or the original free-form completion."""
+    """Run the same Qwen checkpoint with optional low-rank projection updates."""
 
-    def __init__(self, weights: Path, threads: int = 3, *, mode: str = "scene"):
-        if mode not in {"scene", "direct", "legacy"}:
+    def __init__(
+        self,
+        weights: Path,
+        threads: int = 3,
+        *,
+        mode: str | None = None,
+        adapter: Path | None = None,
+    ):
+        mode = mode or ("program" if adapter else "scene")
+        if mode not in {"scene", "direct", "legacy", "program"}:
             raise ValueError(f"Unknown Qwen mode: {mode}")
+        if adapter and mode != "program":
+            raise ValueError("The drawing adapter requires program mode")
         from llama_cpp import Llama
 
         self.mode = mode
         self.llm = Llama(
             model_path=str(weights),
-            n_ctx=2048,
+            lora_path=str(adapter) if adapter else None,
+            n_ctx=256 if mode == "program" else 2048,
             n_threads=threads,
             n_threads_batch=threads,
             verbose=False,
         )
 
     def __call__(self, prompt: str) -> str:
+        if self.mode == "program":
+            from .program import generate_program, grounded
+            from .program_render import render_program
+
+            command = generate_program(self.llm, prompt)
+            if not grounded(prompt, command):
+                raise ValueError("Qwen declined or proposed unsupported drawing attributes")
+            return render_program(command)
         if self.mode == "scene":
             from .scene import compile_scene, plan_scene
 

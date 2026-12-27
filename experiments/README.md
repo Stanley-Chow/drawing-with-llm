@@ -27,6 +27,38 @@ hf download Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF qwen2.5-coder-0.5b-instruct-q4
 hf download Xenova/siglip-base-patch16-224 tokenizer.json onnx/model_quantized.onnx --revision 4649052661e53c7000355844105f8a1792088239 --local-dir models/siglip
 ```
 
+## Fine-tune Qwen on CPU
+
+The [released LoRA](../results/qwen/drawing-lora.gguf) needs the Q4_K_M Qwen2.5-Coder-0.5B-Instruct file and llama-cpp-python above. PyTorch and the GGUF training package are optional for inference. The fine-tuning scripts target the Qwen2 architecture of this specific checkpoint.
+
+```sh
+python -m pip install -e ".[train]"
+python -m experiments.train_qwen --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --pilot --out runs/pilot
+python -m experiments.train_qwen --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --resume runs/pilot/drawing-lora.gguf --epochs 5 --lr 0.0012 --out runs/themes
+python -m experiments.train_qwen --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --resume runs/themes/drawing-lora.gguf --contrast --epochs 3 --lr 0.0008 --out runs/contrast
+```
+
+Stage one trains seven commands for eight epochs. Stage two initializes from the best pilot adapter and adds three commands. Stage three emphasizes role reversals, accent colors and unsupported prompts. Each continuation starts a new AdamW optimizer and replays a subset of earlier examples. Each run saves the adapter with the lowest validation loss and a training log. The seed is 73. Changing CPU kernels or package versions may affect the selected epoch. The final adapter works directly with the base file. Do not stack adapters.
+
+Run all controls and evaluate the SVGs with the same renderer. To reproduce the pilot comparison, add `--pilot` to the evaluation command and point it at the pilot adapter. Use a separate output directory for that run.
+
+```sh
+python -m experiments.qwen_eval --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --adapter results/qwen/drawing-lora.gguf --few-shot --out runs/check/predictions.csv
+python -m experiments.qwen_report runs/check/predictions.csv --out runs/check/summary.csv --renders runs/check/rendered.csv
+python -m experiments.qwen_eval --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --adapter results/qwen/drawing-lora.gguf --few-shot --transfer --out runs/check/transfer.csv
+python -m experiments.qwen_report runs/check/transfer.csv --out runs/check/transfer-summary.csv --renders runs/check/transfer-rendered.csv
+python -m experiments.qwen_gallery runs/check/transfer.csv --cases transfer:6 transfer:15 transfer:24 transfer:12 --out runs/check/comparison.png
+```
+
+To audit the public competition examples locally, add `--prompts path/to/train.csv` to the evaluation command and save to a separate output CSV. This mode exports only row numbers, generated commands and the result of the attribute check. A passed check does not establish that every requested detail was drawn.
+
+For the independent caption retrieval check, supply the local competition CSV and the SigLIP snapshot above. With no scorer the first surviving candidate wins. This records both the procedural candidate and every accepted Qwen candidate.
+
+```sh
+python -m experiments.prompts --input path/to/train.csv --out runs/check/public --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --qwen-adapter results/qwen/drawing-lora.gguf
+python -m experiments.retrieval runs/check/public --input path/to/train.csv --siglip models/siglip
+```
+
 ## Compare methods on the same prompts
 
 Use the scene planner and the direct decoder with one loaded Qwen model. The three diffusion tracers share one SD-Turbo image per seed. The following commands evaluate both routes, score the actual renders and replay the original two-style comparison using the saved first-run report.

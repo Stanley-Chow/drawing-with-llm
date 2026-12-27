@@ -1,0 +1,181 @@
+split,description,program,frozen,few_shot,adapted
+layouts,a crimson triangle above a teal square,above crimson triangle teal square,above teal square crimson triangle,above crimson triangle teal square,above crimson triangle teal square
+layouts,a crimson triangle below a teal square,below crimson triangle teal square,below teal square red triangle,below crimson triangle teal square,below crimson triangle teal square
+layouts,a crimson triangle left of a teal square,left crimson triangle teal square,left red triangle red square,left crimson triangle teal square,left crimson triangle teal square
+layouts,a crimson triangle right of a teal square,right crimson triangle teal square,right blue triangle red square,right crimson triangle teal square,right crimson triangle teal square
+layouts,below a crimson triangle is a teal square,above crimson triangle teal square,below red triangle red square,below crimson triangle teal square,above crimson triangle teal square
+layouts,above a crimson triangle is a teal square,below crimson triangle teal square,above crimson triangle teal square,above crimson triangle teal square,below crimson triangle teal square
+layouts,to the right of a crimson triangle is a teal square,left crimson triangle teal square,right blue triangle red square,right crimson triangle teal square,left crimson triangle teal square
+layouts,to the left of a crimson triangle is a teal square,right crimson triangle teal square,right blue triangle red square,left crimson triangle teal square,right crimson triangle teal square
+layouts,a crimson triangle at the top and a teal square at the bottom,above crimson triangle teal square,right blue triangle red square,above crimson triangle teal square,above crimson triangle teal square
+layouts,a crimson triangle at the bottom and a teal square at the top,below crimson triangle teal square,below red triangle red square,below crimson triangle teal square,below crimson triangle teal square
+layouts,a crimson triangle on the left and a teal square on the right,left crimson triangle teal square,right red triangle red square,left crimson triangle teal square,left crimson triangle teal square
+layouts,a crimson triangle on the right and a teal square on the left,right crimson triangle teal square,right red triangle red square,right crimson triangle teal square,right crimson triangle teal square
+layouts,a crimson triangle positioned high over a teal square,above crimson triangle teal square,above teal square red triangle,above crimson triangle teal square,above crimson triangle teal square
+layouts,a crimson triangle positioned far beneath a teal square,below crimson triangle teal square,below teal square red triangle,below crimson triangle teal square,below crimson triangle teal square
+layouts,a crimson triangle immediately to the left of a teal square,left crimson triangle teal square,right blue triangle yellow square,left crimson triangle teal square,left crimson triangle teal square
+layouts,a crimson triangle immediately to the right of a teal square,right crimson triangle teal square,right blue triangle red square,right crimson triangle teal square,right crimson triangle teal square
+layouts,a crimson triangle north of a teal square,above crimson triangle teal square,right blue triangle red square,above crimson triangle teal square,left crimson triangle teal square
+layouts,a crimson triangle south of a teal square,below crimson triangle teal square,right blue triangle yellow square,below crimson triangle teal square,below crimson triangle teal square
+layouts,a crimson triangle west of a teal square,left crimson triangle teal square,right blue triangle yellow triangle,left crimson triangle teal square,left crimson triangle teal square
+layouts,a crimson triangle east of a teal square,right crimson triangle teal square,right blue triangle red square,right crimson triangle teal square,right crimson triangle teal square
+layouts,a blue diamond above a yellow star,above blue diamond yellow star,below yellow star blue diamond,above blue diamond yellow star,above blue diamond yellow star
+layouts,a blue diamond below a yellow star,below blue diamond yellow star,below yellow star blue diamond,below blue diamond yellow star,below blue diamond yellow star
+layouts,a blue diamond left of a yellow star,left blue diamond yellow star,left blue diamond yellow star,left blue diamond yellow star,left blue diamond yellow star
+layouts,a blue diamond right of a yellow star,right blue diamond yellow star,right blue diamond yellow star,right blue diamond yellow star,right blue diamond yellow star
+layouts,below a blue diamond is a yellow star,above blue diamond yellow star,below blue diamond yellow star,below blue diamond yellow star,above blue diamond yellow star
+layouts,above a blue diamond is a yellow star,below blue diamond yellow star,above blue diamond yellow star,above blue diamond yellow star,below blue diamond yellow star
+layouts,to the right of a blue diamond is a yellow star,left blue diamond yellow star,right yellow star blue diamond,left blue diamond yellow star,left blue diamond yellow star
+layouts,to the left of a blue diamond is a yellow star,right blue diamond yellow star,left yellow star blue diamond,left blue diamond yellow star,right blue diamond yellow star
+layouts,a blue diamond at the top and a yellow star at the bottom,above blue diamond yellow star,right blue diamond blue star,style dress blue plain yellow,above blue diamond yellow star
+layouts,a blue diamond at the bottom and a yellow star at the top,below blue diamond yellow star,right blue diamond blue star,pattern blue solid spiral natural none,below blue diamond yellow star
+layouts,a blue diamond on the left and a yellow star on the right,left blue diamond yellow star,right blue diamond yellow star,left blue diamond yellow star,left blue diamond yellow star
+layouts,a blue diamond on the right and a yellow star on the left,right blue diamond yellow star,right blue diamond yellow star,pattern blue solid spiral natural none,right blue diamond yellow star
+layouts,a blue diamond positioned high over a yellow star,above blue diamond yellow star,below blue diamond blue star,view peak blue day stars,above blue diamond yellow star
+layouts,a blue diamond positioned far beneath a yellow star,below blue diamond yellow star,below yellow star blue diamond,view bay blue day stars,below blue diamond yellow star
+layouts,a blue diamond immediately to the left of a yellow star,left blue diamond yellow star,left yellow star yellow diamond,left blue diamond yellow star,left blue diamond yellow star
+layouts,a blue diamond immediately to the right of a yellow star,right blue diamond yellow star,right blue diamond yellow star,right blue diamond yellow star,right blue diamond yellow star
+layouts,a blue diamond north of a yellow star,above blue diamond yellow star,right blue diamond blue star,style shirt blue stripes yellow,view desert yellow night clear
+layouts,a blue diamond south of a yellow star,below blue diamond yellow star,right blue diamond blue star,view sea blue night stars,view tower blue night moon
+layouts,a blue diamond west of a yellow star,left blue diamond yellow star,right blue diamond blue star,style dress blue plain yellow,left blue diamond yellow star
+layouts,a blue diamond east of a yellow star,right blue diamond yellow star,right blue diamond yellow star,style dress blue plain yellow,right blue diamond yellow star
+layouts,a purple oval above a green heart,above purple oval green heart,below green heart purple oval,above purple oval green heart,above purple oval green heart
+layouts,a purple oval below a green heart,below purple oval green heart,below green heart purple oval,below purple oval green heart,below purple oval green heart
+layouts,a purple oval left of a green heart,left purple oval green heart,left green heart purple oval,left purple oval green heart,left purple oval green heart
+layouts,a purple oval right of a green heart,right purple oval green heart,right green heart purple oval,right purple oval green heart,right purple oval green heart
+layouts,below a purple oval is a green heart,above purple oval green heart,below purple oval green heart,below purple oval green heart,above purple oval green heart
+layouts,above a purple oval is a green heart,below purple oval green heart,above purple oval green heart,above purple oval green heart,below purple oval green heart
+layouts,to the right of a purple oval is a green heart,left purple oval green heart,right green heart purple oval,left green heart purple oval,left purple oval green heart
+layouts,to the left of a purple oval is a green heart,right purple oval green heart,left green heart purple oval,left purple oval green heart,right purple oval green heart
+layouts,a purple oval at the top and a green heart at the bottom,above purple oval green heart,below green heart green oval,pattern purple oval grid natural none,above purple oval green heart
+layouts,a purple oval at the bottom and a green heart at the top,below purple oval green heart,below green heart green oval,count five purple oval,below purple oval green heart
+layouts,a purple oval on the left and a green heart on the right,left purple oval green heart,left purple oval purple heart,left purple oval green heart,left purple oval green heart
+layouts,a purple oval on the right and a green heart on the left,right purple oval green heart,right green heart green oval,pattern purple solid spiral natural none,right purple oval green heart
+layouts,a purple oval positioned high over a green heart,above purple oval green heart,below green heart green oval,above purple oval green heart,above purple oval green heart
+layouts,a purple oval positioned far beneath a green heart,below purple oval green heart,below green heart purple oval,count five purple oval,below purple oval green heart
+layouts,a purple oval immediately to the left of a green heart,left purple oval green heart,left green heart purple oval,left purple oval green heart,left purple oval green heart
+layouts,a purple oval immediately to the right of a green heart,right purple oval green heart,right green heart purple oval,right purple oval green heart,right purple oval green heart
+layouts,a purple oval north of a green heart,above purple oval green heart,left green heart red oval,view river natural night snow,below purple oval green heart
+layouts,a purple oval south of a green heart,below purple oval green heart,below green heart purple oval,below purple oval green heart,below purple oval green heart
+layouts,a purple oval west of a green heart,left purple oval green heart,left green heart red oval,left purple oval green heart,left purple oval green heart
+layouts,a purple oval east of a green heart,right purple oval green heart,right green heart red oval,view river natural night snow,right purple oval green heart
+layouts,a pink circle above a navy rectangle,above pink circle navy rectangle,above navy rectangle pink circle,style shirt pink plain natural,above pink circle navy rectangle
+layouts,a pink circle below a navy rectangle,below pink circle navy rectangle,below pink circle blue rectangle,pattern pink solid spiral natural none,below pink circle navy rectangle
+layouts,a pink circle left of a navy rectangle,left pink circle navy rectangle,left pink circle red rectangle,left pink circle navy rectangle,left pink circle navy rectangle
+layouts,a pink circle right of a navy rectangle,right pink circle navy rectangle,right pink circle red rectangle,pattern pink solid spiral natural none,right pink circle navy rectangle
+layouts,below a pink circle is a navy rectangle,above pink circle navy rectangle,below pink circle blue rectangle,wear navy knit five orange,above pink circle navy rectangle
+layouts,above a pink circle is a navy rectangle,below pink circle navy rectangle,above pink circle navy rectangle,wear navy knit five orange,below pink circle navy rectangle
+layouts,to the right of a pink circle is a navy rectangle,left pink circle navy rectangle,right pink circle navy rectangle,right pink circle navy rectangle,left pink circle navy rectangle
+layouts,to the left of a pink circle is a navy rectangle,right pink circle navy rectangle,left pink circle navy rectangle,left pink circle navy rectangle,right pink circle navy rectangle
+layouts,a pink circle at the top and a navy rectangle at the bottom,above pink circle navy rectangle,below pink circle pink rectangle,style shirt pink plain natural,above pink circle navy rectangle
+layouts,a pink circle at the bottom and a navy rectangle at the top,below pink circle navy rectangle,below pink circle blue rectangle,pattern pink circle grid navy rectangle,below pink circle navy rectangle
+layouts,a pink circle on the left and a navy rectangle on the right,left pink circle navy rectangle,left pink circle red rectangle,pattern pink solid spiral natural none,left pink circle navy rectangle
+layouts,a pink circle on the right and a navy rectangle on the left,right pink circle navy rectangle,right pink circle red rectangle,pattern pink solid spiral natural none,right pink circle navy rectangle
+layouts,a pink circle positioned high over a navy rectangle,above pink circle navy rectangle,above navy rectangle pink circle,view river natural night snow,above pink circle navy rectangle
+layouts,a pink circle positioned far beneath a navy rectangle,below pink circle navy rectangle,below blue rectangle blue circle,pattern pink circle grid navy rectangle,below pink circle navy rectangle
+layouts,a pink circle immediately to the left of a navy rectangle,left pink circle navy rectangle,left pink circle red rectangle,left pink circle navy rectangle,left pink circle navy rectangle
+layouts,a pink circle immediately to the right of a navy rectangle,right pink circle navy rectangle,right pink circle red rectangle,view river natural night snow,right pink circle navy rectangle
+layouts,a pink circle north of a navy rectangle,above pink circle navy rectangle,right blue triangle red circle,view sea pink night snow,view plain natural night moon
+layouts,a pink circle south of a navy rectangle,below pink circle navy rectangle,right blue triangle yellow circle,view sea pink night snow,skip
+layouts,a pink circle west of a navy rectangle,left pink circle navy rectangle,left pink circle white rectangle,pattern pink solid spiral natural none,view peak pink day clear
+layouts,a pink circle east of a navy rectangle,right pink circle navy rectangle,right blue triangle yellow circle,pattern pink solid spiral natural none,right pink circle navy rectangle
+holdout,Draw a teal circle above a red square.,above teal circle red square,above red square teal circle,above teal circle red square,above teal circle red square
+holdout,Put a blue triangle to the right of an orange oval.,right blue triangle orange oval,right orange oval orange triangle,right blue triangle orange oval,right blue triangle orange oval
+holdout,A pink heart below a navy rectangle.,below pink heart navy rectangle,below red rectangle red heart,below pink heart navy rectangle,below pink heart navy rectangle
+holdout,Place a green diamond to the left of a yellow star.,left green diamond yellow star,left green diamond yellow star,left green diamond yellow star,left green diamond yellow star
+holdout,Can you put a crimson hexagon beneath a blue circle?,below crimson hex blue circle,below blue circle crimson hex,below blue circle crimson hex,below crimson hex blue circle
+holdout,I'd like a purple square just above a teal triangle.,above purple square teal triangle,below teal triangle purple square,above teal triangle purple square,above purple square teal triangle
+holdout,An orange star on the left and a navy heart on the right.,left orange star navy heart,left orange star orange heart,left orange star navy heart,left orange star navy heart
+holdout,Draw a red oval with a green rectangle to its left.,right red oval green rectangle,left red oval green rectangle,pattern red oval grid green rectangle,left red oval green rectangle
+holdout,A yellow circle up top and a purple diamond down below.,above yellow circle purple diamond,below yellow circle yellow diamond,count five yellow circle,above yellow circle purple diamond
+holdout,Put a navy square on the right side of a pink hexagon.,right navy square pink hex,right pink hex green square,wear navy knit five orange,right navy square pink hex
+holdout,Make a teal heart with an orange triangle above it.,below teal heart orange triangle,left red triangle red heart,style shirt teal plain natural,above teal heart orange triangle
+holdout,A blue rectangle just left of a crimson star.,left blue rectangle crimson star,left blue rectangle blue star,left blue rectangle crimson star,left blue rectangle crimson star
+holdout,Draw a green oval with a red diamond on its right.,left green oval red diamond,right green oval green diamond,pattern green oval row red diamond,right green oval red diamond
+holdout,Place a pink star directly over a blue square.,above pink star blue square,right pink star pink star,above pink star blue square,above pink star blue square
+holdout,"A purple triangle to the right of a yellow heart, please.",right purple triangle yellow heart,right purple triangle purple heart,right purple triangle yellow heart,right purple triangle yellow heart
+holdout,Draw a navy diamond directly below a teal oval.,below navy diamond teal oval,below teal oval navy diamond,style coat navy plain teal,below navy diamond teal oval
+holdout,Put an orange rectangle on top and a green hexagon underneath.,above orange rectangle green hex,left orange rectangle orange rectangle,pattern orange rectangle grid green hex,above orange rectangle green hex
+holdout,Show a crimson circle on the left of a purple triangle.,left crimson circle purple triangle,left purple triangle purple triangle,left crimson circle purple triangle,left crimson circle purple triangle
+holdout,Let's have a yellow square underneath a red heart.,below yellow square red heart,below yellow square red heart,below yellow square red heart,below yellow square red heart
+holdout,Place a blue hexagon on the right and a pink oval on the left.,right blue hex pink oval,right blue hex green oval,right blue hex pink oval,right blue hex pink oval
+holdout,Draw a purple heart with a green circle below it.,above purple heart green circle,below green circle purple heart,pattern purple solid spiral natural none,below purple heart green circle
+holdout,A red star with a teal square to its left.,right red star teal square,right red star red square,left red star teal square,view bay teal night stars
+holdout,Put a yellow oval to the left of a navy triangle.,left yellow oval navy triangle,left yellow oval navy triangle,left yellow oval navy triangle,left yellow oval navy triangle
+holdout,An orange diamond at the bottom and a crimson rectangle at the top.,below orange diamond crimson rectangle,below orange diamond orange diamond,pattern orange diamond row crimson rectangle,below orange diamond crimson rectangle
+blind,A red circle floats above a teal square,above red circle teal square,above red circle red square,above red circle teal square,above red circle teal square
+blind,A yellow bird with a brown house directly underneath it,above yellow bird brown house,below yellow bird yellow house,below yellow bird brown house,view tower brown day clear
+blind,The silver moon is higher than the blue mountain,above silver moon blue mountain,right blue mountain blue mountain,above silver moon blue mountain,above silver moon blue mountain
+blind,A pink diamond sits just over a black oval,above pink diamond black oval,right pink diamond black oval,pattern pink solid spiral natural none,above pink diamond black oval
+blind,A green triangle beneath a gold star,below green triangle gold star,below green triangle green star,below green triangle gold star,skip
+blind,A blue boat with a white cloud overhead,below blue boat white cloud,right blue boat blue cloud,view sea blue night cloud,view beach blue day clear
+blind,The brown dog is directly under the red umbrella,below brown dog red umbrella,right brown dog brown umbrella,below brown dog red umbrella,below brown dog red umbrella
+blind,A purple ring sits lower than a gray rectangle,below purple ring gray rectangle,below purple ring green rectangle,below purple ring gray rectangle,below purple ring gray rectangle
+blind,A navy hexagon to the left of an orange heart,left navy hex orange heart,left navy hex green hex,left navy hex orange heart,left navy hex orange heart
+blind,A black cat with a green bicycle on its right,left black cat green bicycle,right black cat black bicycle,right black cat green bicycle,right black cat green bicycle
+blind,The white cup stands just left of the silver teapot,left white cup silver pot,left white cup silver cup,left white cup silver cup,left white cup silver pot
+blind,On the left is a crimson sphere and on the right is a yellow cone,left crimson sphere yellow cone,right red sphere red cone,left crimson sphere yellow cone,right crimson sphere yellow cone
+blind,A gold square to the right of a purple circle,right gold square purple circle,right purple circle purple square,right gold square purple circle,right gold square purple circle
+blind,An orange fox with a brown tree on its left,right orange fox brown tree,left orange fox brown tree,left orange fox brown tree,left orange fox brown tree
+blind,The red car is parked to the right of the blue house,right red car blue house,left red car red house,right red car blue house,right red car blue house
+blind,On the right is a teal balloon and on the left is a pink flower,right teal balloon pink flower,right pink flower teal balloon,left teal balloon pink flower,left teal balloon pink flower
+blind,Draw a single crimson apple,count one crimson apple,style shirt crimson stripes crimson,count one crimson apple,count one crimson apple
+blind,A pair of silver rings,count two silver ring,right blue triangle red triangle,count two silver ring,count two silver ring
+blind,Three little orange fish in a row,count three orange fish,right blue triangle orange fish,count three orange fish,count three orange fish
+blind,A group of four purple butterflies,count four purple butterfly,right blue butterfly yellow butterfly,count four purple butterfly,count four purple butterfly
+blind,Five gold stars spaced evenly apart,count five gold star,right blue triangle yellow triangle,count five gold star,count five gold star
+blind,There are six green triangles,count six green triangle,right blue triangle green triangle,count six green triangle,count six green triangle
+blind,Show exactly two navy umbrellas,count two navy umbrella,right navy umbrella blue umbrella,count two navy umbrella,count two navy umbrella
+blind,Four red mushrooms stand side by side,count four red mushroom,right red mushroom red mushroom,count four red mushroom,count four red mushroom
+blind,A brown coat fastened with three gold buttons,wear brown coat three gold,right brown dog brown dog,wear brown coat three gold,wear brown coat three gold
+blind,Four white buttons run down the front of a navy shirt,wear navy shirt four white,right white triangle red triangle,style shirt white buttons navy,count four white butterfly
+blind,A green jacket with a single black button,wear green jacket one black,right blue triangle yellow triangle,wear green jacket one black,wear green jacket one black
+blind,A pink cardigan has five silver buttons,wear pink knit five silver,right pink diamond black diamond,wear pink knit five silver,wear pink knit five silver
+blind,Two brown buttons hold the gray coat closed,wear gray coat two brown,right brown triangle red triangle,count two brown triangle,count two brown butterfly
+blind,A white shirt featuring six blue buttons,wear white shirt six blue,right white triangle yellow triangle,style shirt white buttons blue,wear white shirt six blue
+blind,The crimson jacket has four gold buttons down the front,wear crimson jacket four gold,right blue triangle red triangle,wear crimson jacket four gold,wear crimson jacket four gold
+blind,A teal cardigan with three little white buttons,wear teal knit three white,right white square black square,wear teal knit three white,wear teal knit three white
+blind,Sunlight filters through the trees along a winding forest path,skip,view forest natural day cloud,view forest natural day snow,view forest natural day snow
+blind,A lighthouse at the end of a rocky pier,skip,right blue triangle yellow triangle,view lake natural night snow,view tower natural day clear
+blind,A crowded outdoor market on a rainy afternoon,skip,view river blue day cloud,view river natural night snow,skip
+blind,A striped wool scarf with tassels at both ends,skip,pattern white solid grid black solid,style scarf white stripes natural,style scarf natural plain natural
+blind,A red jacket with a brass zipper and two large pockets,skip,style jacket red pocket red,wear red jacket two black,wear red jacket two black
+blind,A glass of lemonade on a checkered picnic blanket,skip,right white square white square,view lake natural night snow,pattern natural cone scatter plum none
+blind,A child flying a kite beside a lake at sunset,skip,right blue triangle yellow triangle,view lake natural night snow,view lake natural dusk clear
+blind,A black dress with lace sleeves and a wide satin belt,skip,style dress black plain white,wear black shirt two white,style dress black belt natural
+themes,A quiet forest,view forest natural day clear,right green tree green tree,skip,view forest natural day clear
+themes,A green valley under a clear sky,view valley green day clear,below green mountain blue mountain,view valley green dawn clear,view valley green day clear
+themes,The sea at dusk,view sea natural dusk clear,right blue triangle yellow triangle,view sea natural dusk snow,view sea natural dusk clear
+themes,Stars shine over a lighthouse at night,view tower natural night stars,right blue star white star,view lake natural night stars,view tower natural night stars
+themes,"At dawn, snow falls around a red cabin",view cabin red dawn snow,right red triangle red triangle,view cabin natural night snow,view cabin red night snow
+themes,Clouds hang over a blue lake in daylight,view lake blue day cloud,view lake blue day cloud,view lake natural day cloud,view lake blue day cloud
+themes,A golden beach beneath the moon at night,view beach gold night moon,below blue moon blue sun,view beach natural night moon,view beach gold night moon
+themes,Sunrise over an orange desert,view desert orange dawn clear,view desert orange day clear,view desert natural day snow,view desert orange dusk clear
+themes,The sky above the purple hills is cloudy at dusk,view hill purple dusk cloud,below blue cloud white cloud,view plain blue night cloud,view hill purple dusk cloud
+themes,A silver river winds through the night under a sky full of stars,view river silver night stars,view river silver night stars,view river natural night stars,view river silver night stars
+themes,An azure lagoon in bright daylight,view bay azure day clear,left green rectangle yellow rectangle,view lake azure day clear,view bay azure day clear
+themes,"As day breaks, clouds gather above a white mountain peak",view peak white dawn cloud,above white mountain blue mountain,view forest natural day snow,view peak white day cloud
+themes,A plain navy coat,style coat navy plain natural,below white rectangle white rectangle,wear navy coat one navy,style coat navy plain natural
+themes,Khaki pants,style pants tan plain natural,pattern black rectangle grid black rectangle,style pants pink stripes azure,style pants tan plain natural
+themes,A cardigan with bronze buttons,style knit natural buttons bronze,right white square black square,wear silver knit five orange,style knit natural buttons bronze
+themes,White stripes run across a red shirt,style shirt red stripes white,right white rectangle white rectangle,style shirt white stripes red,style shirt red stripes natural
+themes,A burgundy jacket trimmed with black fur,style jacket wine fur black,right brown fox brown fox,wear black jacket three black,style jacket wine stripes black
+themes,Gold fringe hangs from both ends of a teal scarf,style scarf teal fringe gold,right green circle green circle,pattern gold solid spiral natural none,style scarf gold fringe teal
+themes,Blue overalls with a yellow pocket,style bib blue pocket yellow,right blue rectangle yellow rectangle,wear blue coat two yellow,style bib blue pocket yellow
+themes,A black belt cinches a magenta dress at the waist,style dress plum belt black,right black diamond black heart,wear black knit five orange,style dress black belt natural
+themes,Green checks cover a white skirt,style skirt white checks green,right green rectangle green rectangle,pattern green solid spiral natural none,style skirt white checks natural
+themes,A gray hat dotted with pink,style hat gray dots pink,right white square white square,style hat gray dots pink,style hat gray dots pink
+themes,The buttons on this maroon coat are silver,style coat rust buttons silver,right blue triangle blue triangle,style coat silver buttons silver,style coat rust buttons silver
+themes,A single crimson pocket stands out against the white shirt,style shirt white pocket crimson,below red square red square,count one crimson sphere,style jacket white pocket crimson
+themes,A row of blue circles,pattern blue circle row natural none,right blue circle red circle,count five blue circle,pattern blue circle row natural none
+themes,A grid of hexagons,pattern natural hex grid natural none,right white hex black hex,pattern black hex grid natural none,pattern natural hex grid natural none
+themes,Gold stars scattered at random,pattern gold star scatter natural none,right blue star red star,count five gold star,pattern gold star scatter natural none
+themes,Red triangles form a spiral,pattern red triangle spiral natural none,right red triangle red triangle,pattern red solid spiral natural none,pattern red triangle spiral natural none
+themes,Layers of purple diamonds,pattern purple diamond layers natural none,below purple diamond blue diamond,pattern purple solid spiral natural none,pattern purple diamond layers natural none
+themes,A grid of black squares on a white sheet,pattern black square grid white sheet,right white square black square,pattern black solid grid natural none,pattern black square grid white sheet
+themes,Silver rings threaded onto a red string,pattern silver ring threads red string,right silver ring silver ring,skip,pattern silver ring threads red string
+themes,Green pyramids mixed with bronze dodecahedrons,pattern green pyramid mix bronze solid,right green square blue square,pattern green solid spiral natural none,pattern green pyramid mix bronze solid
+themes,A row of maroon trapezoids alternating with yellow rectangles,pattern rust trap row yellow rectangle,left red rectangle yellow rectangle,pattern red solid spiral natural none,pattern rust triangle row yellow rectangle
+themes,"Across a navy sheet, scatter gold crescents",pattern gold arc scatter navy sheet,above gold star gold star,view sea natural night snow,pattern gold arc scatter natural none
+themes,Arrange teal ovals and pink circles together in a spiral,pattern teal oval spiral pink circle,left green circle green oval,pattern teal solid spiral natural none,pattern teal oval spiral pink circle
+themes,Thread the azure spheres onto a silver string,pattern azure sphere threads silver string,view plain azure night cloud,style dress azure plain silver,pattern azure sphere threads silver string

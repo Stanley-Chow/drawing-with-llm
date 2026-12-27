@@ -1,0 +1,13 @@
+split,model,n,accepted,accepted_exact,largest_bytes,relations,rendered_direction_correct
+layouts,frozen,80,45,5,398,80,11
+layouts,few_shot,80,49,36,398,80,36
+layouts,adapted,80,75,73,398,80,73
+holdout,frozen,24,20,3,441,24,5
+holdout,few_shot,24,15,12,424,24,12
+holdout,adapted,24,23,19,424,24,19
+blind,frozen,40,15,0,2199,16,1
+blind,few_shot,40,29,22,3571,16,10
+blind,adapted,40,31,23,3571,16,9
+themes,frozen,36,6,2,2496,0,
+themes,few_shot,36,6,1,2796,0,
+themes,adapted,36,31,25,3842,0,

@@ -1,6 +1,8 @@
 # Drawing with LLMs
 
-Generate a small SVG from an English description. This project compares two ways to use Qwen, SD-Turbo with three vector tracers, and a weights-free scene grammar for the [Kaggle challenge](https://www.kaggle.com/competitions/drawing-with-llms).
+Generate a small SVG from an English description. This project compares fine-tuned and frozen Qwen, SD-Turbo with three vector tracers, and a weights-free scene grammar for the [Kaggle challenge](https://www.kaggle.com/competitions/drawing-with-llms).
+
+**Fine-tuned Qwen.** The [drawing adapter](results/qwen/drawing-lora.gguf) changes attention and feed-forward projections in Qwen2.5-Coder-0.5B-Instruct. Qwen generates a drawing command and a deterministic renderer compiles it to SVG. See the [held-out comparisons and limitations](results/qwen/README.md) and [CPU training instructions](experiments/README.md#fine-tune-qwen-on-cpu).
 
 ![Original Qwen, constrained direct SVG, scene planner and two diffusion methods on four prompts](results/v2/comparison-3.png)
 
@@ -32,7 +34,10 @@ python -m drawing_llm trace sketch.png --method refined -o runs/refined.svg
 
 Follow the [model setup](experiments/README.md) once. Prediction runs locally. For recognized objects and precise layouts, try the scene planner. For an open-ended prompt, use diffusion. Add both options to rank both routes together.
 
+`--qwen-adapter` enables the fine-tuned model. Use it on its own to give Qwen first choice. If Qwen declines or generates an unmentioned attribute, the application tries the procedural renderer. No layout classifier is required.
+
 ```sh
+python -m drawing_llm draw "a green coat with four gold buttons" --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --qwen-adapter results/qwen/drawing-lora.gguf -o runs/coat.svg
 python -m drawing_llm draw "a yellow bicycle with a basket of flowers" --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o runs/bicycle.svg
 python -m drawing_llm draw "a lighthouse overlooking the ocean" --models models -o runs/coast.svg
 python -m drawing_llm draw "a green cardigan with gold buttons" --models models --sd-mode guided --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o runs/cardigan.svg
@@ -51,6 +56,7 @@ svg = model.predict("a lighthouse overlooking the ocean")
 
 | Route | Implementation | Main limitation |
 | --- | --- | --- |
+| [Qwen with LoRA](drawing_llm/program.py) | Fine-tuned Qwen issues commands for two-object relations, counts, clothing, landscapes and patterns. The [renderer](drawing_llm/program_render.py) reads the command alone. | Unsupported requests may yield partial drawings. Only one clothing detail fits. |
 | [Qwen scene planner](drawing_llm/scene.py) | Qwen chooses a subject, palette, setting and arrangement. The compiler preserves explicit attributes and assembles SVG from [24 motifs](drawing_llm/motifs.py), scenery, clothing and geometry. | The vocabulary is finite. Unfamiliar subjects may become unrelated icons. |
 | [Qwen direct](drawing_llm/direct.py) | With `--qwen-mode direct`, Qwen emits SVG coordinates within prompt-specific grammar rules. `--qwen-mode legacy` restores free-form completion. | The hand-written bounds constrain the silhouettes and some details are missed. |
 | [SD-Turbo and refined tracing](drawing_llm/refine.py) | Try several palettes and polygon tolerances, compare rendered error and refit visible colors by least squares. | Additional CPU work, and some images are closer with simpler shapes. |
@@ -60,4 +66,4 @@ svg = model.predict("a lighthouse overlooking the ocean")
 
 All three tracers target 9,800 bytes. [Local validation](drawing_llm/svg.py) allows a subset of SVG and enforces the 10,000-byte ceiling. Previews use resvg. The [competition checker](https://www.kaggle.com/code/metric/svg-constraints) covers structural constraints. A complete leaderboard evaluation also requires the competition's rendering and scoring pipeline.
 
-The Python source is MIT licensed. The optional checkpoints and executables have their own licenses and are downloaded separately.
+The Python source is MIT licensed. The included drawing adapter is covered by [Apache 2.0](results/qwen/LICENSE). The base checkpoints and executables have their own licenses and are downloaded separately.

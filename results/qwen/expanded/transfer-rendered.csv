@@ -1,0 +1,4 @@
+split,model,n,accepted,accepted_exact,largest_bytes,relations,rendered_direction_correct
+transfer,frozen,40,10,0,1799,10,0
+transfer,few_shot,40,19,3,2200,10,1
+transfer,adapted,40,26,18,2620,10,6

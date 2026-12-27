@@ -1,0 +1,16 @@
+split,group,model,n,exact,expected_skip,predicted_skip,skip_rate,relations,direction_correct,both_bindings_correct
+transfer,relation,frozen,10,0,0,0,0.0,10,5,3
+transfer,all,frozen,40,0,10,0,0.0,10,5,3
+transfer,relation,few_shot,10,1,0,1,0.1,10,1,5
+transfer,all,few_shot,40,4,10,2,0.05,10,1,5
+transfer,relation,adapted,10,6,0,0,0.0,10,6,8
+transfer,all,adapted,40,18,10,0,0.0,10,6,8
+transfer,style,frozen,10,0,0,0,0.0,0,,
+transfer,style,few_shot,10,1,0,0,0.0,0,,
+transfer,style,adapted,10,7,0,0,0.0,0,,
+transfer,wear,frozen,10,0,0,0,0.0,0,,
+transfer,wear,few_shot,10,1,0,0,0.0,0,,
+transfer,wear,adapted,10,5,0,0,0.0,0,,
+transfer,skip,frozen,10,0,10,0,0.0,0,,
+transfer,skip,few_shot,10,1,10,1,0.1,0,,
+transfer,skip,adapted,10,0,10,0,0.0,0,,

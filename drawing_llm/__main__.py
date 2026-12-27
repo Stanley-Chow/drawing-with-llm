@@ -14,7 +14,8 @@ from .svg import validate_svg
 
 def model_options(parser: argparse.ArgumentParser):
     parser.add_argument("--qwen", type=Path, help="Qwen2.5 Instruct GGUF")
-    parser.add_argument("--qwen-mode", choices=["scene", "direct", "legacy"], default="scene")
+    parser.add_argument("--qwen-mode", choices=["scene", "direct", "legacy", "program"])
+    parser.add_argument("--qwen-adapter", type=Path, help="Drawing LoRA GGUF, enables program mode")
     parser.add_argument("--sd-mode", choices=["framed", "guided", "plain"], default="framed")
     parser.add_argument(
         "--include-baseline",
@@ -29,6 +30,14 @@ def model_options(parser: argparse.ArgumentParser):
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
 
 
+def load_qwen(args):
+    if args.qwen_adapter and not args.qwen:
+        raise ValueError("--qwen-adapter requires the --qwen base checkpoint")
+    if args.qwen:
+        return Qwen(args.qwen, mode=args.qwen_mode, adapter=args.qwen_adapter)
+    return None
+
+
 def load_model(args, *, layout=None) -> Model:
     if bool(args.sd_cli) != bool(args.sd_model):
         raise ValueError("Specify both --sd-cli and --sd-model")
@@ -40,7 +49,7 @@ def load_model(args, *, layout=None) -> Model:
     if args.sd_cli:
         diffusion = SDTurbo(args.sd_cli, args.sd_model, taesd=args.taesd, mode=args.sd_mode)
     return Model(
-        direct=Qwen(args.qwen, mode=args.qwen_mode) if args.qwen else None,
+        direct=load_qwen(args),
         diffusion=diffusion,
         baseline=diffusion.baseline if args.include_baseline else None,
         scorer=ClipScorer(args.clip) if args.clip else None,
@@ -76,7 +85,7 @@ def main():
         ):
             parser.error("Choose --models or individual diffusion and scorer options")
         if args.models:
-            direct = Qwen(args.qwen, mode=args.qwen_mode) if args.qwen else None
+            direct = load_qwen(args)
             model = Model.from_directory(
                 args.models,
                 direct=direct,
