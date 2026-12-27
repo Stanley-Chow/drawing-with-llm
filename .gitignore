@@ -1,8 +1,14 @@
+# Local inputs, checkpoints and generated runs
 /.venv*/
 /DrawingLLM */
+/data/
 /tmp/
 /models/
 /runs/
+.env
+.env.*
+
+# Only the four published adapters belong in version control
 *.gguf
 !/results/qwen/drawing-lora.gguf
 !/results/multi/qwen25/drawing-lora.gguf
@@ -10,9 +16,19 @@
 *.safetensors
 !/results/multi/qwen35/drawing-lora.safetensors
 *.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Python and editor caches
 __pycache__/
+*.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
 build/
 dist/

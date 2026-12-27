@@ -41,7 +41,7 @@ Using the local SigLIP caption retrieval check, all 11 accepted Qwen SVGs ranked
 
 ## Model and training
 
-Use the [Q4_K_M base checkpoint](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/tree/ebb2015119c907b064c512bf053e945850b5875f) with SHA-256 `1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32`. The [Apache 2.0 license](LICENSE) accompanies the adapter. The repository contains only the learned updates. [Training and inference instructions](../../experiments/README.md#fine-tune-qwen-on-cpu)
+Use the [Q4_K_M base checkpoint](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/tree/ebb2015119c907b064c512bf053e945850b5875f) with SHA-256 `1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32`. The [Apache 2.0 license](LICENSE) accompanies the adapter. The repository contains only the learned updates. [Training and inference instructions](../../docs/training.md#fine-tune-qwen-on-cpu)
 
 The [trainer](../../experiments/train_qwen.py) reads the quantized GGUF on CPU, dequantizes its tensors and caches the first 22 layers' activations. It learns 733,184 parameters in rank-16 updates to the query, key, value, attention output, gate, up and down projections in blocks 22 and 23. Each update computes `B(A(x))` with alpha equal to the rank. The [exporter](../../experiments/qwen_layers.py) writes those matrices in float16 for llama.cpp.
 

@@ -1,80 +1,60 @@
 # Drawing with LLMs
 
-Generate a small SVG from an English description. This project compares fine-tuned and frozen Qwen, SD-Turbo with three vector tracers, and a weights-free scene grammar for the [Kaggle challenge](https://www.kaggle.com/competitions/drawing-with-llms).
+[![Tests](https://github.com/Stanley-Chow/drawing-with-llm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Stanley-Chow/drawing-with-llm/actions/workflows/ci.yml)
 
-**Fine-tuned Qwen.** The [Qwen2.5 and Qwen3.5 comparison](results/multi/README.md) tests garments with two independent details and object pairs with different sizes. Qwen generates a command and a deterministic renderer compiles it to SVG. The [earlier Qwen2.5 adapter](results/qwen/README.md) is still available for the original grammar.
+Turn an English description into an SVG within the **10,000-byte limit** of [Kaggle Drawing with LLMs](https://www.kaggle.com/competitions/drawing-with-llms). Compare small Qwen models that write drawing commands, SD-Turbo followed by vector tracing, and a procedural renderer that runs without model downloads.
 
-![Original Qwen, constrained direct SVG, scene planner and two diffusion methods on four prompts](results/v2/comparison-3.png)
+![Five Qwen drawings of a fur-collared coat, a balloon above a car, a lighthouse, a cup beside a teapot and a dotted jacket with six buttons](docs/assets/showcase.png)
 
-The captions show CLIP similarity and SVG bytes. On the 12 development prompts, independent SigLIP retrieval rose from 2/12 for the original Qwen to 11/12 for the constrained decoder and 12/12 for the scene planner. See the [comparison, training-set results and failure cases](results/v2/README.md) and the [original experiments](results/README.md). All scores are local proxies.
-
-**Generalization audit.** A fixed plan achieved the same retrieval counts as Qwen with the same compiler. On a separate 24-prompt spatial test, the original scene planner placed the colors correctly 15 times. A [140-weight layout classifier](drawing_llm/layout.py) succeeded 20 times and deferred four. See the [controlled tests, failure examples and training instructions](results/generalization/README.md).
+*Selected Qwen2.5 and Qwen3.5 outputs. [Rebuild the strip](experiments/showcase.py) from saved commands or inspect the [side-by-side failures](results/multi/README.md).*
 
 ## Quick start
 
-Use Python 3.10 or newer. These examples assume an activated virtual environment and a shell in the repository root.
+From the repository root, use a virtual environment with Python 3.10 or newer.
 
 ```sh
-python -m pip install -e ".[dev]"
-python -m drawing_llm draw "a purple forest at dusk" -o runs/forest.svg
-python -m drawing_llm draw "three yellow triangles on a black background" -o runs/shapes.svg
-python -m drawing_llm draw "below a crimson triangle is a teal square" --layout-model results/generalization/layout.json -o runs/layout.svg
-python -m pytest -q
+python -m pip install -e .
+draw-svg draw "a purple forest at dusk" -o runs/forest.svg
 ```
 
-Without model files, the renderer draws common landscape, fashion and abstract motifs. Unrecognized subjects produce abstract shapes. The command also accepts an existing bitmap.
-
-```sh
-python -m drawing_llm trace sketch.png --method contours -o runs/contours.svg
-python -m drawing_llm trace sketch.png --method primitives -o runs/primitives.svg
-python -m drawing_llm trace sketch.png --method refined -o runs/refined.svg
-```
-
-## Draw a garment with multiple details
-
-Follow the [local model setup](experiments/README.md#compare-qwen25-and-qwen35-on-multiple-attributes) for the checkpoint you want to use. Both commands run offline with a base model and a single adapter.
-
-```sh
-python -m drawing_llm draw "Give the navy coat a white fur collar and three gold buttons." --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --qwen-mode multi --qwen-adapter results/multi/resume25/drawing-lora.gguf -o runs/coat25.svg
-python -m drawing_llm draw "Give the navy coat a white fur collar and three gold buttons." --qwen models/qwen35 --qwen-adapter results/multi/qwen35/drawing-lora.safetensors -o runs/coat35.svg
-```
-
-Use `--qwen-mode multi` for the expanded Qwen2.5 grammar. A Qwen3.5 checkpoint directory selects it automatically. Each model can decline a request, in which case the application tries the procedural renderer.
-
-## Recommended configuration
-
-Follow the [model setup](experiments/README.md) once. Prediction runs locally. For recognized objects and precise layouts, try the scene planner. For an open-ended prompt, use diffusion. Add both options to rank both routes together.
-
-`--qwen-adapter` enables the fine-tuned model. Use it on its own to give Qwen first choice. If Qwen declines or generates an unmentioned attribute, the application tries the procedural renderer. No layout classifier is required.
-
-```sh
-python -m drawing_llm draw "a green coat with four gold buttons" --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --qwen-adapter results/qwen/drawing-lora.gguf -o runs/coat.svg
-python -m drawing_llm draw "a yellow bicycle with a basket of flowers" --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o runs/bicycle.svg
-python -m drawing_llm draw "a lighthouse overlooking the ocean" --models models -o runs/coast.svg
-python -m drawing_llm draw "a green cardigan with gold buttons" --models models --sd-mode guided --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o runs/cardigan.svg
-```
+Open `runs/forest.svg` in a browser. The default renderer handles common scenes, clothing and geometric shapes. Unrecognized subjects become abstract shapes. The same entry point works in Python.
 
 ```python
 from drawing_llm import Model
 
-model = Model.from_directory("models")
-svg = model.predict("a lighthouse overlooking the ocean")
+svg = Model().predict("three yellow triangles on a black background")
 ```
 
-`Model()` exposes the same `predict(description) -> str` interface without model files. `Model.from_directory` draws supported geometric counts and relations directly. Otherwise CLIP ranks the rendered SVGs from one bitmap, the procedural candidate and any optional generator. Add `--include-baseline` or pass `include_baseline=True` to also sample the original diffusion prompt. This doubles the diffusion calls per seed.
+## Choose a method
 
-## How the candidates work
-
-| Route | Implementation | Main limitation |
+| Task | Start with | What to expect |
 | --- | --- | --- |
-| [Qwen with LoRA](drawing_llm/program.py) | Fine-tuned Qwen issues commands for two-object relations, counts, clothing, landscapes and patterns. The [renderer](drawing_llm/program_render.py) reads the command alone. | The expanded outfit command supports one trim and one accessory. More complex requests can yield partial drawings. |
-| [Qwen scene planner](drawing_llm/scene.py) | Qwen chooses a subject, palette, setting and arrangement. The compiler preserves explicit attributes and assembles SVG from [24 motifs](drawing_llm/motifs.py), scenery, clothing and geometry. | The vocabulary is finite. Unfamiliar subjects may become unrelated icons. |
-| [Qwen direct](drawing_llm/direct.py) | With `--qwen-mode direct`, Qwen emits SVG coordinates within prompt-specific grammar rules. `--qwen-mode legacy` restores free-form completion. | The hand-written bounds constrain the silhouettes and some details are missed. |
-| [SD-Turbo and refined tracing](drawing_llm/refine.py) | Try several palettes and polygon tolerances, compare rendered error and refit visible colors by least squares. | Additional CPU work, and some images are closer with simpler shapes. |
-| [SD-Turbo and contours](drawing_llm/contours.py) | Quantize colors with K-means, preserve holes as compound paths and simplify polygons according to importance and remaining bytes. | Fine texture can consume the budget before small details are drawn. |
-| [SD-Turbo and primitives](drawing_llm/primitives.py) | Fit ellipses and trapezoids by reducing residual squared error. Refit colors using pixels still visible after overpainting. | Fine outlines turn into blocks of color. |
-| [Procedural](drawing_llm/procedural.py) | Bind colors, counts and relations to a vocabulary of shapes and scene elements. | Vocabulary and layouts are finite. |
+| Bind colors, sizes or clothing details to specific objects | [Qwen with LoRA](docs/usage.md#draw-with-qwen) | A small language model writes a command. Its vocabulary limits what the renderer can draw. |
+| Draw a subject outside the command vocabulary | [SD-Turbo and CLIP](docs/usage.md#draw-with-diffusion) | Three tracers share one bitmap. CLIP scores the rendered SVG candidates. |
+| Convert an existing PNG or JPEG | [Bitmap tracing](docs/usage.md#trace-an-image) | Compare polygon contours, fitted primitives and color refinement without model weights. |
+| Place shapes or draw a simple scene | [Procedural rendering](docs/usage.md#draw-without-model-downloads) | Use deterministic rules and an optional two-shape layout classifier. |
 
-All three tracers target 9,800 bytes. [Local validation](drawing_llm/svg.py) allows a subset of SVG and enforces the 10,000-byte ceiling. Previews use resvg. The [competition checker](https://www.kaggle.com/code/metric/svg-constraints) covers structural constraints. A complete leaderboard evaluation also requires the competition's rendering and scoring pipeline.
+## Can a small Qwen combine unfamiliar attributes?
 
-The Python source is MIT licensed. The included drawing adapter is covered by [Apache 2.0](results/qwen/LICENSE). The base checkpoints and executables have their own licenses and are downloaded separately.
+The [multi-attribute experiment](results/multi/README.md) tests new descriptions of garments and pairs of objects. A match requires the **entire generated command** to agree with the reference, before fallback.
+
+| Adapter | Held-out combinations | Familiar combinations |
+| --- | ---: | ---: |
+| [Qwen2.5-Coder-0.5B, fresh](results/multi/qwen25/summary.csv) | 18/24 | 16/24 |
+| [Qwen3.5-0.8B, fresh](results/multi/qwen35/summary.csv) | 17/24 | **22/24** |
+| [Qwen2.5-Coder-0.5B, continued](results/multi/resume25/summary.csv) | **21/24** | 20/24 |
+
+Only one held-out example separated the two fresh runs. The continued adapter had prior task training and two adapted blocks. Its advantage over Qwen3.5 came from spatial pairs. These single-seed diagnostics measure command accuracy. Kaggle uses a separate image scoring pipeline.
+
+## Explore the project
+
+- [Pipeline overview](docs/README.md) explains how the generators, tracers and ranking work together.
+- [Usage guide](docs/usage.md) and [model setup](docs/models.md) cover the CLI, Python API, checkpoints and optional dependencies.
+- [Training guide](docs/training.md) covers CPU fine-tuning, adapter export and evaluation.
+- [Experiments](experiments/README.md) and [prompt sets](examples/README.md) describe how to reproduce comparisons.
+- The [results index](results/README.md) collects the five studies, adapters, predictions and galleries.
+- [Contributing](CONTRIBUTING.md) maps the [Python package](drawing_llm/) and explains how to run the [tests](tests/).
+
+## License
+
+The Python code uses the [MIT license](LICENSE). The released [Qwen2.5](results/qwen/LICENSE) and [Qwen3.5](results/multi/qwen35/LICENSE) adapters use Apache 2.0. Base checkpoints, external tools and competition data are distributed separately under their own terms.

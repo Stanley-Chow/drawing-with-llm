@@ -4,7 +4,7 @@ For recognizable icons and simple compositions, try the **Qwen scene planner**. 
 
 ## Prompt matching
 
-Each entry reports mean CLIP cosine and the number of drawings that SigLIP matched to the correct prompt. Higher is better. See the [original measurements](../README.md), [new example rows](benchmark.csv), [new training rows](kaggle-train.csv) and [reproduction commands](../../experiments/README.md).
+Each entry reports mean CLIP cosine and the number of drawings that SigLIP matched to the correct prompt. Higher is better. See the [original measurements](../baseline/README.md), [new example rows](benchmark.csv), [new training rows](kaggle-train.csv) and [reproduction commands](../../experiments/README.md).
 
 | Method | Example cosine | Example top-1 | Train cosine | Train top-1 |
 | --- | ---: | ---: | ---: | ---: |

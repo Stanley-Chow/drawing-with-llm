@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,10 @@ name = "drawing-llm"
 version = "0.1.0"
 description = "Local prompt-to-SVG generation and byte-constrained vectorization"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Stanley Chow"}]
+keywords = ["text-to-svg", "vectorization", "qwen", "lora", "kaggle"]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
@@ -14,6 +18,11 @@ dependencies = [
     "Pillow>=10.2",
     "resvg-py>=0.2.5",
 ]
+
+[project.urls]
+Repository = "https://github.com/Stanley-Chow/drawing-with-llm"
+Documentation = "https://github.com/Stanley-Chow/drawing-with-llm/tree/main/docs"
+Issues = "https://github.com/Stanley-Chow/drawing-with-llm/issues"
 
 [project.optional-dependencies]
 direct = ["llama-cpp-python>=0.3.10"]
@@ -30,6 +39,7 @@ packages = ["drawing_llm"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = [".venv*", "DrawingLLM *", "models", "runs", "tmp"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

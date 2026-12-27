@@ -30,7 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--input", type=Path, default=Path("examples/prompts.csv"))
-    parser.add_argument("--out", type=Path, default=Path("results"))
+    parser.add_argument("--out", type=Path, default=Path("runs/gallery"))
     args = parser.parse_args()
     rows = read_csv(args.input)
     scores = read_csv(args.run / "candidates.csv")

@@ -192,7 +192,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, default=Path("runs/generalization"))
     parser.add_argument("--models", type=Path, default=Path("models"))
-    parser.add_argument("--out", type=Path, default=Path("results/generalization"))
+    parser.add_argument("--out", type=Path, default=Path("runs/diagnosis"))
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     plans, labels = {}, {}

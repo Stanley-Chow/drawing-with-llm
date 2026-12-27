@@ -1,67 +1,30 @@
-# Which approach works?
+# Results and adapters
 
-This page preserves the first run. See the [updated comparison](v2/README.md) for the new Qwen decoders, prompt framing, guided diffusion and refined tracer.
+These five studies follow the project from bitmap tracing to fine-tuning a small model to bind several attributes to one object. Each report links the measurements and visual examples behind its findings.
 
-For a supplied bitmap, use **contours**. It gave the lowest reconstruction error on all five reference panels. For an open-ended prompt, use **SD-Turbo with both tracers and the procedural fallback**. The two tracers share one diffusion sample, and either can give the better match. Draw simple layouts directly when the requested number or position matters.
+| Study | Main finding | Evidence |
+| --- | --- | --- |
+| [Multi-attribute Qwen](multi/README.md) | Continued Qwen2.5 matched 21/24 unseen combinations. Fresh Qwen3.5 matched 22/24 familiar combinations. | [Predictions](multi/resume25/predictions.csv) · [Gallery](multi/comparison.png) |
+| [Qwen2.5 fine-tuning](qwen/README.md) | LoRA matched 25/40 transfer commands. Nine errors involved unsupported requests. | [Transfer rows](qwen/transfer.csv) · [Gallery](qwen/comparison.png) |
+| [Generalization audit](generalization/README.md) | A fixed plan matched Qwen's retrieval counts with the same compiler. Caption retrieval alone missed layout errors. | [Ablation](generalization/ablation.csv) · [Failures](generalization/failures.png) |
+| [Generation and tracing improvements](v2/README.md) | On 12 development prompts, independent retrieval rose from 2 matches for free-form Qwen to 11 for constrained decoding and 12 for scene planning. | [Benchmark](v2/benchmark.csv) · [Gallery](v2/comparison-3.png) |
+| [Original baseline](baseline/README.md) | Contour tracing had the lowest reconstruction error on all five reference panels. | [Tracing](baseline/trace.csv) · [Benchmark](baseline/benchmark.csv) · [SVGs](baseline/selected/) |
 
-## What was measured
+## Released adapters
 
-The [12 example prompts](../examples/prompts.csv) cover landscapes, clothing, geometry and three everyday subjects. Two of them also occur in Kaggle's 15 training descriptions. The sets are reported separately. These are small development sets, and some prompts informed changes to the code.
+Use the [model setup](../docs/models.md) to download the base once. Pass one adapter to `--qwen-adapter`. The continued checkpoint already includes the earlier updates.
 
-* **CLIP cosine** measures similarity between one rendered SVG and its prompt, using quantized ViT-B/32. CLIP also picks candidates. Its score for the chosen drawing is therefore optimistic.
-* **SigLIP top-1** counts how often a separate model ranked the correct prompt first among all prompts in that set. Each SVG was rendered at 384 pixels and resized to 224 pixels. Ties and rejected drawings count as misses. Matching the prompt does not verify every attribute.
-* **Recommended** replays the decisions of `Model.from_directory` on the recorded candidates. It excludes Qwen, uses the grammar for supported counts and binary spatial relations, and otherwise takes the best CLIP score. The geometry rule was added after inspecting the examples.
+| Base checkpoint | Adapter | Drawing language |
+| --- | --- | --- |
+| Qwen2.5-Coder-0.5B-Instruct Q4_K_M | [Continued LoRA](multi/resume25/drawing-lora.gguf) | `--qwen-mode multi` for multiple details or sized pairs |
+| Qwen2.5-Coder-0.5B-Instruct Q4_K_M | [Fresh LoRA](multi/qwen25/drawing-lora.gguf) | `--qwen-mode multi` for the matched training comparison |
+| Qwen3.5-0.8B text decoder | [Fresh LoRA](multi/qwen35/drawing-lora.safetensors) | `multi` automatically when given the checkpoint directory |
+| Qwen2.5-Coder-0.5B-Instruct Q4_K_M | [Original LoRA](qwen/drawing-lora.gguf) | `--qwen-mode program` for the earlier grammar |
 
-| Method | Example renders | Example cosine | Example top-1 | Train renders | Train cosine | Train top-1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen2.5 Coder 0.5B | 12/12 | 0.2389 | 2/12 | 12/15 | 0.2301 | 3/15 |
-| SD-Turbo and contours | 12/12 | 0.2935 | 11/12 | 15/15 | 0.2773 | 10/15 |
-| SD-Turbo and primitives | 12/12 | 0.2920 | 11/12 | 15/15 | 0.2797 | 8/15 |
-| Procedural | 12/12 | 0.2774 | 10/12 | 15/15 | 0.2793 | 12/15 |
-| Highest CLIP score | 12/12 | 0.3063 | 11/12 | 15/15 | 0.3000 | 12/15 |
-| Recommended | 12/12 | 0.3007 | 11/12 | 15/15 | 0.3000 | 12/15 |
+See [inference examples](../docs/usage.md#draw-with-qwen), [training and evaluation](../docs/training.md) and the adapter licenses for [Qwen2.5](qwen/LICENSE) and [Qwen3.5](multi/qwen35/LICENSE). The [two-shape layout classifier](generalization/layout.json) is an independent optional component.
 
-The procedural renderer tied the recommended model on the training set and uses far less compute. Its weakness is coverage. It failed to draw a bicycle or a fox in the example set. Direct Qwen generation was the weakest route overall. The training run rejected three Qwen outputs for an unsupported attribute, a blank render and malformed XML.
+## Reading the scores
 
-Cosines average successful renders only. Inspect the [example measurements](benchmark.csv), [training measurements](kaggle-train.csv) and [SVGs picked by CLIP](selected/). Each row number refers to the input CSV order. Failed attempts have no row. These are local proxies. The [Kaggle metric](https://www.kaggle.com/code/metric/svg-image-fidelity) also uses question answering, OCR and aesthetics. No leaderboard score was measured.
+**Exact command accuracy** checks every token against a reference. **SigLIP top-1** asks whether a separate model can identify the prompt among the captions in a set. **CLIP cosine** is also used for candidate selection, so selected scores are optimistic. **Reconstruction error** compares a trace against its input image. Each answers a different question. None estimates a private Kaggle leaderboard score.
 
-## Tracing an existing bitmap
-
-Each reference panel contains an original image and a rendered conversion from the course. We aligned the two square crops, reran both tracers on the original, and compared each result to the original in RGB at 224 by 224 pixels. Lower root mean squared error is better. Values are averages of the five per-image errors on a 0–255 scale.
-
-| Method | Mean RGB RMSE | Largest SVG |
-| --- | ---: | ---: |
-| Course rendering | 20.21 | Source SVG unavailable |
-| Contours | 7.58 | 9,799 bytes |
-| Primitives | 11.39 | 9,797 bytes |
-
-All five panels are clothing illustrations. Their [per-image results](trace.csv) measure reconstruction of the supplied screenshots. The original SVG code, renderer settings and byte sizes of the course examples were unavailable.
-
-## Visual comparison
-
-Green marks the highest CLIP cosine in each row. The captions give cosine and SVG bytes. The comparison includes every prompt, even when the winning image misses the requested detail.
-
-![Landscapes](comparison-1.png)
-
-The procedural cardigan retains its silhouette and gold buttons. Both diffusion traces crop tightly around the buttons. The scarf is the only example where both diffusion routes missed the correct prompt in SigLIP retrieval.
-
-![Clothing](comparison-2.png)
-
-The Qwen square obscures most of the circle. The diffusion outputs show too many triangles. The procedural route preserves the count and relative positioning, even though it scores lower on CLIP.
-
-![Geometry](comparison-3.png)
-
-The procedural vocabulary has no fox or bicycle. The contour version of the bicycle keeps the spokes, while the fitted primitives merge them. CLIP still gives the latter a slightly higher score.
-
-![Other subjects](comparison-4.png)
-
-## Replication notes
-
-* The original lecture contrasts direct LLM output and diffusion followed by tracing. The CPU experiment uses smaller checkpoints than the lecture's Qwen 32B and companion SDXL Lightning with vector LoRA. No fine-tuning was performed.
-* The initial Qwen prompt included a worked sailboat. The small checkpoint repeated the example even for unrelated subjects. Removing the example helped diversity. The reported run uses greedy decoding, a 320-token cap and a fixed 256-pixel canvas.
-* A one-step diffusion trial produced noise. The final run uses four steps at 384 pixels, Euler ancestral sampling, the simple scheduler, epsilon prediction, CFG 1, seed 42 and the tiny decoder.
-* All 115 saved candidates passed [Kaggle's SVGConstraints validator](https://www.kaggle.com/code/metric/svg-constraints) and rendered with visible content. That count includes 48 example outputs, 57 training outputs and 10 reference-image traces. The largest was 9,800 bytes.
-* The four-route benchmark averaged 60.94 seconds per example and 57.16 seconds per training prompt. The slowest prompt took 93.89 seconds. Both diffusion times include their shared image generation. For wall time, count `total_seconds` once per prompt. Timings exclude model initialization and the separate SigLIP audit. The two runs overlapped on one CPU, so use the recorded times as observations under load. No nine-hour submission run was attempted.
-* The measured environment was Windows with Python 3.13.7, NumPy 2.5.5, Pillow 13.0.0, OpenCV 5.1.0.95, resvg-py 0.6.0, llama-cpp-python 0.3.19, ONNX Runtime 1.32.0 and tokenizers 1.0.1.
-
-See [the experiment commands and model revisions](../experiments/README.md).
+Use the [split index](../examples/README.md) to interpret the denominators. Reproduce a study with the [experiment commands](../experiments/README.md) and write new outputs under `runs/`. To check the five multi-attribute summaries against the saved predictions without loading model weights, run `python -m pytest -q tests/test_published_results.py` from the repository root with the [development dependencies](../CONTRIBUTING.md).

@@ -65,11 +65,11 @@ On the [15 training rows](../v2/kaggle-train.csv), choosing the highest-CLIP fra
 From the repository root, the small classifier needs only the base dependencies. Refit it and run one drawing with the following commands.
 
 ```sh
-python -c "from pathlib import Path; from experiments import read_csv; from drawing_llm.layout import LayoutModel; LayoutModel.fit(read_csv(Path('examples/layout_training.csv'))).save(Path('layout.json'))"
-python -m drawing_llm draw "below a crimson triangle is a teal square" --layout-model layout.json -o runs/layout.svg
+python -c "from pathlib import Path; from experiments import read_csv; from drawing_llm.layout import LayoutModel; Path('runs').mkdir(exist_ok=True); LayoutModel.fit(read_csv(Path('examples/layout_training.csv'))).save(Path('runs/layout.json'))"
+python -m drawing_llm draw "below a crimson triangle is a teal square" --layout-model runs/layout.json -o runs/layout.svg
 ```
 
-Add `--qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf` for the measured scene fallback. Otherwise a deferred prompt follows the existing weights-free path. The specialist is opt-in. The audit uses the [same optional checkpoints](../../experiments/README.md) as the previous run, greedy Qwen decoding, and SD seed 42. No language model weights were fine-tuned.
+Add `--qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf` for the measured scene fallback. Otherwise a deferred prompt follows the existing weights-free path. The specialist is opt-in. The audit uses the [same optional checkpoints](../../docs/models.md) as the previous run, greedy Qwen decoding, and SD seed 42. No language model weights were fine-tuned.
 
 ```sh
 python -m experiments.ablate --out runs/generalization/examples
