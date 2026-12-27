@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
+from .procedural import _CLOTHES, _SCENERY, draw
 from .svg import NS, render
 
 _CANVAS = f'<svg xmlns="{NS}" width="256" height="256" viewBox="0 0 256 256">'
@@ -38,11 +39,14 @@ def complete_svg(body: str, *, truncated: bool = False) -> str:
 
 
 class Qwen:
-    """Direct SVG synthesis with a local Qwen2.5 Instruct GGUF."""
+    """Generate a scene program, constrained SVG, or the original free-form completion."""
 
-    def __init__(self, weights: Path, threads: int = 3):
+    def __init__(self, weights: Path, threads: int = 3, *, mode: str = "scene"):
+        if mode not in {"scene", "direct", "legacy"}:
+            raise ValueError(f"Unknown Qwen mode: {mode}")
         from llama_cpp import Llama
 
+        self.mode = mode
         self.llm = Llama(
             model_path=str(weights),
             n_ctx=2048,
@@ -52,6 +56,14 @@ class Qwen:
         )
 
     def __call__(self, prompt: str) -> str:
+        if self.mode == "scene":
+            from .scene import compile_scene, plan_scene
+
+            return compile_scene(prompt, plan_scene(self.llm, prompt))
+        if self.mode == "direct":
+            from .direct import generate_direct
+
+            return generate_direct(self.llm, prompt)
         description = prompt[:200].replace("<", "").replace(">", "")
         prefix = (
             f"<|im_start|>system\n{_INSTRUCTIONS}<|im_end|>\n"
@@ -71,21 +83,60 @@ class Qwen:
         return complete_svg("<" + choice["text"], truncated=choice["finish_reason"] == "length")
 
 
+def diffusion_prompt(prompt: str, *, framed: bool = True) -> str:
+    """Choose a composition before sampling, so small attributes survive tracing."""
+    description = re.sub(r"[<>\r\n]", " ", prompt[:200]).strip()
+    if not framed:
+        return f"vector illustration of {description}, bold shapes, flat colors, simple background"
+    words = set(re.findall("[a-z]+", description.lower()))
+    if words & _CLOTHES:
+        return (
+            f"single {description}, fashion flat lay, full garment laid flat, front view, "
+            "isolated on plain ivory background, centered, clean vector clipart"
+        )
+    if words & _SCENERY:
+        return (
+            f"{description}, scenic landscape, illustrated travel poster, strong silhouettes, "
+            "layered cut paper shapes, limited color palette, borderless, no lettering"
+        )
+    if words & {"abstract", "grid", "triangles", "rectangles", "pyramids", "sphere", "square"}:
+        return f"{description}, minimalist geometric art, crisp edges, flat solid colors, vector design"
+    return (
+        f"{description}, centered full view, cartoon sticker illustration, clean outlines, "
+        "large flat areas of vivid color, plain light background"
+    )
+
+
 class SDTurbo:
-    """Four-step SD-Turbo via the stable-diffusion.cpp command-line interface."""
+    """SD-Turbo via the stable-diffusion.cpp command-line interface."""
 
     def __init__(
-        self, executable: Path, weights: Path, *, taesd: Path | None = None, threads: int = 4
+        self,
+        executable: Path,
+        weights: Path,
+        *,
+        taesd: Path | None = None,
+        threads: int = 4,
+        mode: str = "framed",
     ):
+        if mode not in {"plain", "framed", "guided"}:
+            raise ValueError(f"Unknown SD-Turbo mode: {mode}")
         self.executable = Path(executable).resolve(strict=True)
         self.weights = Path(weights).resolve(strict=True)
         self.taesd = Path(taesd).resolve(strict=True) if taesd else None
         self.threads = threads
+        self.mode = mode
 
     def __call__(self, prompt: str, seed: int = 42) -> Image.Image:
-        description = re.sub(r"[<>\r\n]", " ", prompt[:200])
-        styled = (
-            f"vector illustration of {description}, bold shapes, flat colors, simple background"
+        return self._sample(prompt, seed, self.mode)
+
+    def baseline(self, prompt: str, seed: int) -> Image.Image:
+        return self._sample(prompt, seed, "plain")
+
+    def _sample(self, prompt: str, seed: int, mode: str) -> Image.Image:
+        styled = diffusion_prompt(prompt, framed=mode != "plain")
+        guided = mode == "guided" and bool(
+            _CLOTHES.intersection(re.findall("[a-z]+", prompt.lower()))
         )
         with TemporaryDirectory() as folder:
             output = Path(folder) / "sample.png"
@@ -100,7 +151,7 @@ class SDTurbo:
                 "--seed",
                 str(seed),
                 "--steps",
-                "4",
+                "5" if guided else "4",
                 "--prediction",
                 "eps",
                 "--scheduler",
@@ -118,6 +169,10 @@ class SDTurbo:
             ]
             if self.taesd:
                 command.extend(["--taesd", str(self.taesd)])
+            if guided:
+                sketch = Path(folder) / "sketch.png"
+                render(draw(prompt)).save(sketch)
+                command.extend(["--init-img", str(sketch), "--strength", "0.8"])
             result = subprocess.run(
                 command, timeout=240, capture_output=True, cwd=folder, check=False
             )

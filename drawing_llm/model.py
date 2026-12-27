@@ -14,9 +14,16 @@ from PIL import Image
 from .contours import trace_contours
 from .primitives import fit_primitives
 from .procedural import draw, supports_layout
+from .refine import trace_refined
 from .svg import render
 
 log = logging.getLogger(__name__)
+
+TRACERS = {
+    "refined": trace_refined,
+    "contours": trace_contours,
+    "primitives": fit_primitives,
+}
 
 
 @dataclass(frozen=True)
@@ -35,34 +42,58 @@ class Model:
         *,
         direct: Callable[[str], str] | None = None,
         diffusion: Callable[[str, int], Image.Image] | None = None,
+        baseline: Callable[[str, int], Image.Image] | None = None,
         scorer: Callable[[str, Image.Image], float] | None = None,
         seeds: tuple[int, ...] = (42,),
         prefer_geometry: bool = False,
+        tracers: tuple[str, ...] = tuple(TRACERS),
     ):
         if diffusion and not seeds:
             raise ValueError("Diffusion requires at least one seed")
+        if baseline and (not diffusion or not scorer):
+            raise ValueError("A baseline comparison requires diffusion and a scorer")
         if scorer is None and diffusion and (direct or len(seeds) > 1):
             raise ValueError("Provide a scorer to compare multiple generators or seeds")
+        if not tracers or not set(tracers) <= TRACERS.keys():
+            raise ValueError("Select at least one known tracer")
         self.direct = direct
         self.diffusion = diffusion
+        self.baseline = baseline
         self.scorer = scorer
         self.seeds = seeds
         self.prefer_geometry = prefer_geometry
+        self.tracers = tracers
 
     @classmethod
-    def from_directory(cls, directory: str | Path) -> "Model":
+    def from_directory(
+        cls,
+        directory: str | Path,
+        *,
+        direct: Callable[[str], str] | None = None,
+        sd_mode: str = "framed",
+        include_baseline: bool = False,
+    ) -> "Model":
         """Use exact geometry where possible, then rank diffusion and procedural art."""
         from .clip import ClipScorer
         from .generators import SDTurbo
 
         folder = Path(directory)
+        if sd_mode == "plain" and include_baseline:
+            raise ValueError("The plain prompt already uses the baseline sampler")
         executable = "sd-cli.exe" if os.name == "nt" else "sd-cli"
         diffusion = SDTurbo(
             folder / "sd" / executable,
             folder / "sd_turbo_q4_0.gguf",
             taesd=folder / "taesd/diffusion_pytorch_model.safetensors",
+            mode=sd_mode,
         )
-        return cls(diffusion=diffusion, scorer=ClipScorer(folder), prefer_geometry=True)
+        return cls(
+            direct=direct,
+            diffusion=diffusion,
+            scorer=ClipScorer(folder),
+            prefer_geometry=True,
+            baseline=diffusion.baseline if include_baseline else None,
+        )
 
     def _candidate(
         self, prompt: str, name: str, svg: str, start: float, sample_time: float = 0
@@ -81,20 +112,29 @@ class Model:
             except (ValueError, RuntimeError) as exc:
                 log.warning("Direct SVG rejected: %s", exc)
 
-        if self.diffusion:
+        # Each prompt style shares its bitmap across tracers. The optional
+        # second pass reproduces the original two candidates for comparison.
+        for generate, prefix, tracers in (
+            (self.diffusion, "", self.tracers),
+            (self.baseline, "plain-", ("contours", "primitives")),
+        ):
+            if generate is None:
+                continue
             for seed in self.seeds:
                 start = perf_counter()
                 try:
-                    image = self.diffusion(prompt, seed)
+                    image = generate(prompt, seed)
                 except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
                     log.warning("Diffusion failed for seed %d: %s", seed, exc)
                     continue
                 sample_time = perf_counter() - start
-                for name, trace in (("contours", trace_contours), ("primitives", fit_primitives)):
+                for name in tracers:
                     start = perf_counter()
                     try:
-                        svg = trace(image)
-                        yield self._candidate(prompt, f"{name}-{seed}", svg, start, sample_time)
+                        svg = TRACERS[name](image)
+                        yield self._candidate(
+                            prompt, f"{prefix}{name}-{seed}", svg, start, sample_time
+                        )
                     except (ValueError, cv2.error) as exc:
                         log.warning("Rejected %s trace for seed %d: %s", name, seed, exc)
 

@@ -10,6 +10,9 @@ _COLORS = {
     "gray": "#838992",
     "grey": "#838992",
     "silver": "#c5cdd8",
+    "bronze": "#b47740",
+    "khaki": "#c9b87a",
+    "azure": "#0086e8",
     "gold": "#e6af35",
     "golden": "#e6af35",
     "yellow": "#ffcf36",
@@ -136,7 +139,7 @@ def _landmark(words, accent):
     return ""
 
 
-def _landscape(prompt, words):
+def _landscape(prompt, words, *, accent="#df4434"):
     night = bool(words & {"moon", "night", "midnight", "stars", "starry", "moonlit"})
     sunset = bool(words & {"sunset", "dusk", "dawn", "sunrise", "twilight"})
     sky, sun, land = "#89d7e4", "#fff2ac", "#236b68"
@@ -146,10 +149,12 @@ def _landscape(prompt, words):
         sky, sun, land = "#ffab87", "#ffe799", "#764e87"
     if words & {"sand", "dunes", "desert"}:
         land = "#d4773d"
+    snow = bool(words & {"snow", "snowy", "winter"})
+    if snow:
+        land = "#839bbc" if night else "#c8deeb"
     sea = "#226796" if night else "#2998b5"
     # Bind a color to the next noun so a red sunset does not turn lakes red.
     color = None
-    accent = "#df4434"
     for word in prompt.split():
         if word in _COLORS:
             color = _COLORS[word]
@@ -177,6 +182,13 @@ def _landscape(prompt, words):
         cloud = _path(color, "M0 0Q3 -18 22 -17C28 -44 65 -42 70 -23Q90 -24 93 -11Q107 -11 110 0Z")
         for x, y, scale in [(28, 74, 1.3), (194, 125, 0.8), (306, 62, 1)]:
             scene += _place(cloud, x, y, scale)
+
+    if snow and words & {"plain", "plains", "fields", "field", "tundra"}:
+        # A low horizon leaves the expanse of snow unbroken by trees or peaks.
+        scene += _path(land, "M0 200Q70 192 176 206T400 192V400H0Z")
+        scene += _path(_tone(land, 0.5), "M0 235Q87 208 260 239T400 244V400H0Z")
+        scene += _path(_tone(land, 0.85), "M0 268Q165 310 285 269T400 257V400H0Z")
+        return scene + _landmark(words, accent)
 
     mountain = "M0 174L51 146L80 160L156 81L243 171L294 141L338 170L400 131V400H0Z"
     dunes = "M0 167Q45 142 113 175T245 167T400 148V400H0Z"
@@ -238,7 +250,7 @@ _CLOTHES = {
 }
 
 
-def _fashion(prompt, words):
+def _fashion(prompt, words, *, paper=None):
     fabric = _color(prompt.split(" with ")[0], "#38678d")
     shadow, light = _tone(fabric, -0.32), _tone(fabric, 0.25)
     trim = _color(prompt.partition(" with ")[2], "#eeb952")
@@ -257,6 +269,14 @@ def _fashion(prompt, words):
         top = 150 if bib else 52
         hem = 241 if "shorts" in words else 350
         garment += _path(fabric, f"M107 {top}H293L313 {hem}H217L200 185L183 {hem}H87Z")
+        if words & {"checkered", "checked", "checkerboard"}:
+            checks = []
+            for row, y in enumerate(range(top + 16, hem - 24, 18)):
+                for col, x in enumerate(range(110, 290, 18)):
+                    if (col + row) % 2 == 0 and (y < 166 or x < 182 or x >= 218):
+                        checks.append(f"M{x} {y}h18v18h-18Z")
+            colors = [_COLORS[w] for w in prompt.split() if w in _COLORS]
+            garment += _path(colors[1] if len(colors) > 1 else "#fafafa", "".join(checks))
         garment += _path(
             shadow, f"M107 {top}H293V{top + 16}H107ZM87 {hem}v-14h96v14ZM217 {hem}v-14h96v14Z"
         )
@@ -307,7 +327,7 @@ def _fashion(prompt, words):
             garment += _path(
                 collar, "M165 43L200 123L236 43L278 83L223 144L200 123L177 144L122 83Z"
             )
-    paper = "#e6ddd2" if words & {"white", "beige", "cream"} else "#f9f1df"
+    paper = paper or ("#e6ddd2" if words & {"white", "beige", "cream"} else "#f9f1df")
     return _path(paper, "M0 0H400V400H0Z") + garment
 
 
@@ -315,6 +335,8 @@ _SHAPES = {
     "triangle": "M0 -50L50 40H-50Z",
     "square": "M-46 -46H46V46H-46Z",
     "rectangle": "M-50 -30H50V30H-50Z",
+    "trapezoid": "M-28 -34H28L50 34H-50Z",
+    "crescent": "M26 -45A49 49 0 1 0 26 45A48 48 0 0 1 26 -45Z",
     "diamond": "M0 -51L41 0L0 51L-41 0Z",
     "hexagon": "M-50 0L-25 -43H25L50 0L25 43H-25Z",
     "line": "M-50 -3H50V3H-50Z",
@@ -338,7 +360,7 @@ _COUNTS = [
 ]
 
 _COLOR = "|".join(_COLORS)
-_SOLIDS = {"circle", "ring", "oval", "pyramid", "dot", "sphere"}
+_SOLIDS = {"circle", "ring", "oval", "pyramid", "dot", "sphere", "cone", "dodecahedron"}
 _SHAPE = "|".join(sorted(_SOLIDS | _SHAPES.keys()))
 _ITEM = rf"(?:(?:a|an|one) )?(?:(?:{_COLOR}) )?(?:{_SHAPE})"
 _RELATION = r"above|below|beneath|under|inside|within|(?:to the )?(?:left|right) of"
@@ -355,6 +377,28 @@ def supports_layout(prompt: str) -> bool:
 
 
 def _shape(name, color):
+    if name == "cone":
+        return _path(color, "M0 -50L46 32Q0 57 -46 32Z") + _path(
+            _tone(color, -0.33), "M0 -50L46 32Q29 43 5 44Z"
+        )
+    if name == "dodecahedron":
+        # Project five surrounding faces between a pentagon and its outer silhouette.
+        def vertex(i, radius):
+            angle = math.pi * i / 5
+            return f"{round(radius * math.sin(angle))} {round(-radius * math.cos(angle))}"
+
+        solid = _path(color, "M" + "L".join(vertex(i, 50) for i in range(10)) + "Z")
+        for i, shade in enumerate((0.18, -0.25, -0.43, -0.14, 0.38)):
+            a = 2 * i
+            face = [
+                vertex(a, 27),
+                vertex(a, 50),
+                vertex(a + 1, 50),
+                vertex(a + 2, 50),
+                vertex(a + 2, 27),
+            ]
+            solid += _path(_tone(color, shade), "M" + "L".join(face) + "Z")
+        return solid
     if name == "sphere":
         return (
             _disk(_tone(color, -0.3), 0, 0, 48)
@@ -398,15 +442,17 @@ def _parse_shapes(prompt, rng):
     return shapes
 
 
-def _abstract(prompt, words):
+def _abstract(prompt, words, *, background="#f9f2df"):
     rng = random.Random(prompt)
-    background = "#f9f2df"
     match = re.search(r"(\w+) (background|backdrop|canvas)", prompt)
     if match:
         background = _COLORS.get(match[1], background)
         prompt = prompt.replace(match[0], "")
     radial = re.search(r"(circle|ring) of |(?:arranged|placed) in a (circle|ring)", prompt)
     shapes = _parse_shapes(prompt.replace(radial[0], "") if radial else prompt, rng)
+    spiral = bool(words & {"spiral", "spiraling", "spiralling"})
+    if spiral and "around" in words:
+        shapes = shapes[-1:] + shapes[:-1]
     if words & {"below", "beneath", "right", "under"}:
         shapes.reverse()
     nested = bool(words & {"inside", "within", "concentric", "around", "containing"})
@@ -422,13 +468,27 @@ def _abstract(prompt, words):
     step = 352 / max(rows, columns)
     chaotic = bool(words & {"chaotic", "scattered", "random", "overlapping", "abstract"})
     scene = _path(background, "M0 0H400V400H0Z")
+    layered = bool(words & {"layered", "stacked", "layers"})
+    if words & {"sheet", "panel"}:
+        material = _color(prompt.partition(" on ")[2], "#b8c8d6")
+        scene += f'<g opacity="0.75">{_path(material, "M24 34H376V366H24Z")}</g>'
     for i, (name, fill) in enumerate(shapes):
         row, col = divmod(i, columns)
         width = min(columns, n - row * columns)
         x = 200 + step * (col - (width - 1) / 2)
         y = 200 + step * (row - (rows - 1) / 2)
         scale, angle = step / 118, 0
-        if radial:
+        if spiral:
+            theta = 3 * math.pi * i / n
+            radius = 0 if not i else 65 + 104 * i / n
+            x, y = 200 + radius * math.sin(theta), 200 - radius * math.cos(theta)
+            scale = 1.1 if not i else min(0.75, 6 / n)
+        elif layered:
+            offset = i / max(n - 1, 1) - 0.5
+            x, y = 200 + offset * 100, 200 + offset * 200
+            scale = 1.95
+            fill = _tone(fill, -0.72 * offset)
+        elif radial:
             theta = math.tau * i / n
             x, y = 200 + 136 * math.sin(theta), 200 - 136 * math.cos(theta)
             scale = min(1, 7.8 / n)
@@ -439,7 +499,15 @@ def _abstract(prompt, words):
             angle = rng.randint(-50, 50)
             x += step * rng.uniform(-0.17, 0.17)
             y += step * rng.uniform(-0.17, 0.17)
-        scene += _place(_shape(name, fill), round(x), round(y), scale, angle)
+        element = _shape(name, fill)
+        if n <= 4 and words & {"thread", "threads", "interwoven"}:
+            strand = _color(prompt.partition(name)[2], "#efac36")
+            for tilt in (-28, 28):
+                element += (
+                    f'<g transform="rotate({tilt})" stroke="{strand}" fill="none" stroke-width="2">'
+                    '<path d="M-45 -16C-78 2 78 44 45 -16M-39 -30C-81 -12 81 30 39 -30"/></g>'
+                )
+        scene += _place(element, round(x), round(y), scale, angle)
     return scene
 
 

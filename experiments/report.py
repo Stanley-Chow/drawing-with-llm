@@ -11,7 +11,7 @@ from experiments import read_csv
 
 def replay(description, options):
     """Replay the recommended policy on candidates already scored with CLIP."""
-    eligible = [row for row in options if row["method"] != "qwen"]
+    eligible = [row for row in options if row["method"] not in {"qwen", "direct"}]
     if supports_layout(description):
         return next(row for row in eligible if row["method"] == "procedural")
     return max(eligible, key=lambda row: float(row["cosine"]))

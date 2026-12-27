@@ -1,4 +1,4 @@
-"""Compare two tracers on user-supplied raster artwork or paired lecture panels."""
+"""Compare tracers on raster artwork or paired lecture panels."""
 
 import argparse
 import csv
@@ -10,6 +10,7 @@ from PIL import Image, ImageOps
 
 from drawing_llm.contours import trace_contours
 from drawing_llm.primitives import fit_primitives
+from drawing_llm.refine import trace_refined
 from drawing_llm.svg import render
 
 SIZE = 224
@@ -55,7 +56,11 @@ def main():
 
             if args.panels:
                 writer.writerow([i, "lecture", rmse(target, reference), "", ""])
-            for name, trace in [("contours", trace_contours), ("primitives", fit_primitives)]:
+            for name, trace in [
+                ("contours", trace_contours),
+                ("primitives", fit_primitives),
+                ("refined", trace_refined),
+            ]:
                 start = perf_counter()
                 svg = trace(source)
                 seconds = perf_counter() - start

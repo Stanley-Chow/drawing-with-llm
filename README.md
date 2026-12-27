@@ -1,10 +1,10 @@
 # Drawing with LLMs
 
-Generate a small SVG from an English description. This project compares direct code generation, diffusion followed by two different tracers, and a deterministic scene grammar for the [Kaggle challenge](https://www.kaggle.com/competitions/drawing-with-llms).
+Generate a small SVG from an English description. This project compares two ways to use Qwen, SD-Turbo with three vector tracers, and a weights-free scene grammar for the [Kaggle challenge](https://www.kaggle.com/competitions/drawing-with-llms).
 
-![Three landscape prompts drawn by four methods](results/comparison-1.png)
+![Original Qwen, constrained direct SVG, scene planner and two diffusion methods on four prompts](results/v2/comparison-3.png)
 
-The green border marks CLIP's first choice. Each caption shows cosine similarity and the UTF-8 size of the SVG. [See the other prompts, failure cases and measurements](results/README.md).
+The captions show CLIP similarity and SVG bytes. On the 12 development prompts, independent SigLIP retrieval rose from 2/12 for the original Qwen to 11/12 for the constrained decoder and 12/12 for the scene planner. See the [comparison, training-set results and failure cases](results/v2/README.md) and the [original experiments](results/README.md). All scores are local proxies.
 
 ## Quick start
 
@@ -22,14 +22,17 @@ Without model files, the renderer draws common landscape, fashion and abstract m
 ```sh
 python -m drawing_llm trace sketch.png --method contours -o runs/contours.svg
 python -m drawing_llm trace sketch.png --method primitives -o runs/primitives.svg
+python -m drawing_llm trace sketch.png --method refined -o runs/refined.svg
 ```
 
 ## Recommended configuration
 
-For open-ended prompts, follow the [model setup](experiments/README.md) once. All prediction runs locally.
+Follow the [model setup](experiments/README.md) once. Prediction runs locally. For recognized objects and precise layouts, try the scene planner. For an open-ended prompt, use diffusion. Add both options to rank both routes together.
 
 ```sh
-python -m drawing_llm draw "a yellow bicycle with a basket of flowers" --models models -o runs/bicycle.svg
+python -m drawing_llm draw "a yellow bicycle with a basket of flowers" --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o runs/bicycle.svg
+python -m drawing_llm draw "a lighthouse overlooking the ocean" --models models -o runs/coast.svg
+python -m drawing_llm draw "a green cardigan with gold buttons" --models models --sd-mode guided --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o runs/cardigan.svg
 ```
 
 ```python
@@ -39,17 +42,19 @@ model = Model.from_directory("models")
 svg = model.predict("a lighthouse overlooking the ocean")
 ```
 
-`Model()` exposes the same `predict(description) -> str` interface without model files. `Model.from_directory` uses the grammar for explicit counts and simple spatial relations. For other prompts it samples one bitmap, traces it twice and compares both rendered SVGs with the procedural candidate. CLIP ranks the final renders so that details lost during tracing affect selection. Direct Qwen generation is available separately for experiments.
+`Model()` exposes the same `predict(description) -> str` interface without model files. `Model.from_directory` draws supported geometric counts and relations directly. Otherwise CLIP ranks the rendered SVGs from one bitmap, the procedural candidate and any optional generator. Add `--include-baseline` or pass `include_baseline=True` to also sample the original diffusion prompt. This doubles the diffusion calls per seed.
 
 ## How the candidates work
 
 | Route | Implementation | Main limitation |
 | --- | --- | --- |
-| [Qwen](drawing_llm/generators.py) | Complete a fixed SVG opening tag with a local Qwen2.5 Coder model. Repair incomplete shape markup, then validate and render. | The small checkpoint often draws generic shapes or misses attributes. |
+| [Qwen scene planner](drawing_llm/scene.py) | Qwen chooses a subject, palette, setting and arrangement. The compiler preserves explicit attributes and assembles SVG from [24 motifs](drawing_llm/motifs.py), scenery, clothing and geometry. | The vocabulary is finite. Unfamiliar subjects may become unrelated icons. |
+| [Qwen direct](drawing_llm/direct.py) | With `--qwen-mode direct`, Qwen emits SVG coordinates within prompt-specific grammar rules. `--qwen-mode legacy` restores free-form completion. | The hand-written bounds constrain the silhouettes and some details are missed. |
+| [SD-Turbo and refined tracing](drawing_llm/refine.py) | Try several palettes and polygon tolerances, compare rendered error and refit visible colors by least squares. | Additional CPU work, and some images are closer with simpler shapes. |
 | [SD-Turbo and contours](drawing_llm/contours.py) | Quantize colors with K-means, preserve holes as compound paths and simplify polygons according to importance and remaining bytes. | Fine texture can consume the budget before small details are drawn. |
 | [SD-Turbo and primitives](drawing_llm/primitives.py) | Fit ellipses and trapezoids by reducing residual squared error. Refit colors using pixels still visible after overpainting. | Fine outlines turn into blocks of color. |
 | [Procedural](drawing_llm/procedural.py) | Bind colors, counts and relations to a vocabulary of shapes and scene elements. | Vocabulary and layouts are finite. |
 
-Both tracers target 9,800 bytes. [Local validation](drawing_llm/svg.py) allows a subset of SVG and enforces the 10,000-byte ceiling. Previews use resvg. The [competition checker](https://www.kaggle.com/code/metric/svg-constraints) covers structural constraints. A complete leaderboard evaluation also requires the competition's rendering and scoring pipeline.
+All three tracers target 9,800 bytes. [Local validation](drawing_llm/svg.py) allows a subset of SVG and enforces the 10,000-byte ceiling. Previews use resvg. The [competition checker](https://www.kaggle.com/code/metric/svg-constraints) covers structural constraints. A complete leaderboard evaluation also requires the competition's rendering and scoring pipeline.
 
 The Python source is MIT licensed. The optional checkpoints and executables have their own licenses and are downloaded separately.

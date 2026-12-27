@@ -29,11 +29,29 @@ hf download Xenova/siglip-base-patch16-224 tokenizer.json onnx/model_quantized.o
 
 ## Compare methods on the same prompts
 
+Use the scene planner and the direct decoder with one loaded Qwen model. The three diffusion tracers share one SD-Turbo image per seed. The following commands evaluate both routes, score the actual renders and replay the original two-style comparison using the saved first-run report.
+
 ```sh
-python -m experiments.prompts --sd-cli models/sd/sd-cli.exe --sd-model models/sd_turbo_q4_0.gguf --taesd models/taesd/diffusion_pytorch_model.safetensors --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --clip models --out runs/benchmark
-python -m experiments.gallery runs/benchmark --out runs/gallery
-python -m experiments.retrieval runs/benchmark
-python -m experiments.report runs/benchmark --out runs/summary.csv
+python -m experiments.prompts --sd-cli models/sd/sd-cli.exe --sd-model models/sd_turbo_q4_0.gguf --taesd models/taesd/diffusion_pytorch_model.safetensors --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --compare-direct --clip models --out runs/v2/examples
+python -m experiments.gallery runs/v2/examples --out runs/gallery-v2
+python -m experiments.retrieval runs/v2/examples
+python -m experiments.report runs/v2/examples --out runs/v2/examples/summary.csv
+python -m experiments.compare results/benchmark.csv runs/v2/examples/summary.csv
+```
+
+Only compare reports for the same input file in the same order. For the training set, use `results/kaggle-train.csv` as the first report. See [the recorded measurements](../results/v2/README.md).
+
+### Choosing a generator
+
+* `--qwen-mode scene` generates an illustration plan in a restricted vocabulary. `--qwen-mode direct` generates SVG elements with bounded coordinates. `--qwen-mode legacy` runs the original free-form completion. `--compare-direct` is an experiment option for the default scene mode.
+* `--sd-mode framed` selects a prompt style for the description. `--sd-mode guided` additionally initializes clothing illustrations from a rasterized procedural sketch, using five scheduler steps and strength 0.8. Other prompts use the framed sampler. `--sd-mode plain` restores the original text conditioning.
+* `--include-baseline` adds a second diffusion call per seed, using the plain prompt with the original contour and primitive tracers. Use it with `--models` or with individual diffusion arguments and `--clip`. The two-style replay above compares just the diffusion candidates from the original and current single-sample runs.
+* `--tracers refined contours primitives` lists the default tracers in order. With explicit model arguments you can restrict this list, for example `--tracers refined`. The optional baseline pass always uses the original pair.
+
+To inspect the previous generation settings with the current code, use the command below. The procedural renderer has also evolved. For an exact source snapshot see [the first release](https://github.com/Stanley-Chow/drawing-with-llm/tree/b50b36f).
+
+```sh
+python -m experiments.prompts --sd-cli models/sd/sd-cli.exe --sd-model models/sd_turbo_q4_0.gguf --taesd models/taesd/diffusion_pytorch_model.safetensors --sd-mode plain --tracers contours primitives --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --qwen-mode legacy --clip models --out runs/legacy
 ```
 
 On Linux replace `sd-cli.exe` with the corresponding native executable. Omit `--qwen` to exclude direct generation. Drop all generator arguments to benchmark the grammar alone. For more than one seed, supply `--seeds 42 43` with `--clip models`. Each additional seed requires a separate diffusion call. The subprocess timeout is 240 seconds per call. There is no aggregate watchdog.

@@ -71,7 +71,7 @@ def test_ranker_compares_the_rendered_candidates():
     assert model.predict("a purple forest") == blue
 
 
-def test_both_tracers_share_the_same_diffusion_sample():
+def test_all_tracers_share_the_same_diffusion_sample():
     calls = []
 
     def generate(prompt, seed):
@@ -82,7 +82,12 @@ def test_both_tracers_share_the_same_diffusion_sample():
 
     options = list(Model(diffusion=generate).candidates("a red circle"))
     assert calls == [42]
-    assert [c.method for c in options] == ["contours-42", "primitives-42", "procedural"]
+    assert [c.method for c in options] == [
+        "refined-42",
+        "contours-42",
+        "primitives-42",
+        "procedural",
+    ]
     for option in options:
         validate_svg(option.svg)
 
@@ -128,6 +133,11 @@ def test_failed_trace_does_not_hide_other_candidates(monkeypatch):
     def reject(image):
         raise ValueError("Trace does not fit")
 
-    monkeypatch.setattr("drawing_llm.model.trace_contours", reject)
-    model = Model(diffusion=lambda prompt, seed: Image.new("RGB", (16, 16), "green"))
+    from drawing_llm.model import TRACERS
+
+    monkeypatch.setitem(TRACERS, "contours", reject)
+    model = Model(
+        diffusion=lambda prompt, seed: Image.new("RGB", (16, 16), "green"),
+        tracers=("contours", "primitives"),
+    )
     assert [item.method for item in model.candidates("a leaf")] == ["primitives-42", "procedural"]

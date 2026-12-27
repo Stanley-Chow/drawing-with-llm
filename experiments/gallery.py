@@ -19,6 +19,8 @@ ACCENT = "#08755d"
 NAMES = {
     "procedural": "Procedural",
     "qwen": "Qwen",
+    "direct": "Qwen direct",
+    "refined": "SD + refined",
     "contours": "SD + contours",
     "primitives": "SD + primitives",
 }

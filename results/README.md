@@ -1,5 +1,7 @@
 # Which approach works?
 
+This page preserves the first run. See the [updated comparison](v2/README.md) for the new Qwen decoders, prompt framing, guided diffusion and refined tracer.
+
 For a supplied bitmap, use **contours**. It gave the lowest reconstruction error on all five reference panels. For an open-ended prompt, use **SD-Turbo with both tracers and the procedural fallback**. The two tracers share one diffusion sample, and either can give the better match. Draw simple layouts directly when the requested number or position matters.
 
 ## What was measured
