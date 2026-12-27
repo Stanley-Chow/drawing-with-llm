@@ -1,0 +1,111 @@
+"""Compose independent predictors and rank their actual SVG renders."""
+
+import logging
+import os
+import subprocess
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from time import perf_counter
+
+import cv2
+from PIL import Image
+
+from .contours import trace_contours
+from .primitives import fit_primitives
+from .procedural import draw, supports_layout
+from .svg import render
+
+log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class Candidate:
+    method: str
+    svg: str
+    seconds: float
+    similarity: float | None = None
+
+
+class Model:
+    """Kaggle-style entry point with an offline default and injectable generators."""
+
+    def __init__(
+        self,
+        *,
+        direct: Callable[[str], str] | None = None,
+        diffusion: Callable[[str, int], Image.Image] | None = None,
+        scorer: Callable[[str, Image.Image], float] | None = None,
+        seeds: tuple[int, ...] = (42,),
+        prefer_geometry: bool = False,
+    ):
+        if diffusion and not seeds:
+            raise ValueError("Diffusion requires at least one seed")
+        if scorer is None and diffusion and (direct or len(seeds) > 1):
+            raise ValueError("Provide a scorer to compare multiple generators or seeds")
+        self.direct = direct
+        self.diffusion = diffusion
+        self.scorer = scorer
+        self.seeds = seeds
+        self.prefer_geometry = prefer_geometry
+
+    @classmethod
+    def from_directory(cls, directory: str | Path) -> "Model":
+        """Use exact geometry where possible, then rank diffusion and procedural art."""
+        from .clip import ClipScorer
+        from .generators import SDTurbo
+
+        folder = Path(directory)
+        executable = "sd-cli.exe" if os.name == "nt" else "sd-cli"
+        diffusion = SDTurbo(
+            folder / "sd" / executable,
+            folder / "sd_turbo_q4_0.gguf",
+            taesd=folder / "taesd/diffusion_pytorch_model.safetensors",
+        )
+        return cls(diffusion=diffusion, scorer=ClipScorer(folder), prefer_geometry=True)
+
+    def _candidate(
+        self, prompt: str, name: str, svg: str, start: float, sample_time: float = 0
+    ) -> Candidate:
+        image = render(svg)
+        score = self.scorer(prompt, image) if self.scorer else None
+        return Candidate(name, svg, perf_counter() - start + sample_time, score)
+
+    def candidates(self, prompt: str) -> Iterator[Candidate]:
+        """Yield only successful candidates. A failed generator never gets fallback credit."""
+        if self.direct:
+            start = perf_counter()
+            try:
+                svg = self.direct(prompt)
+                yield self._candidate(prompt, "qwen", svg, start)
+            except (ValueError, RuntimeError) as exc:
+                log.warning("Direct SVG rejected: %s", exc)
+
+        if self.diffusion:
+            for seed in self.seeds:
+                start = perf_counter()
+                try:
+                    image = self.diffusion(prompt, seed)
+                except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+                    log.warning("Diffusion failed for seed %d: %s", seed, exc)
+                    continue
+                sample_time = perf_counter() - start
+                for name, trace in (("contours", trace_contours), ("primitives", fit_primitives)):
+                    start = perf_counter()
+                    try:
+                        svg = trace(image)
+                        yield self._candidate(prompt, f"{name}-{seed}", svg, start, sample_time)
+                    except (ValueError, cv2.error) as exc:
+                        log.warning("Rejected %s trace for seed %d: %s", name, seed, exc)
+
+        start = perf_counter()
+        yield self._candidate(prompt, "procedural", draw(prompt), start)
+
+    def predict(self, description: str) -> str:
+        """Generate one SVG. With no scorer, return the first successful route."""
+        if self.prefer_geometry and supports_layout(description):
+            return draw(description)
+        options = self.candidates(description)
+        if self.scorer is None:
+            return next(options).svg
+        return max(options, key=lambda candidate: candidate.similarity).svg

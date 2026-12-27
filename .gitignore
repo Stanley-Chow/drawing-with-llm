@@ -1,0 +1,14 @@
+/.venv*/
+/DrawingLLM */
+/tmp/
+/models/
+/runs/
+*.gguf
+*.safetensors
+*.onnx
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

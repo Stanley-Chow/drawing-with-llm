@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drawing-llm"
+version = "0.1.0"
+description = "Local prompt-to-SVG generation and byte-constrained vectorization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "Pillow>=10.2",
+    "resvg-py>=0.2.5",
+]
+
+[project.optional-dependencies]
+direct = ["llama-cpp-python>=0.3.10"]
+score = ["onnxruntime>=1.18", "tokenizers>=0.20"]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+draw-svg = "drawing_llm.__main__:main"
+
+[tool.setuptools]
+packages = ["drawing_llm"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
