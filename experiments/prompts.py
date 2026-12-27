@@ -24,7 +24,10 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("runs/prompts"))
     args = parser.parse_args()
     if args.compare_direct and (
-        not args.qwen or args.qwen_adapter or args.qwen_mode not in (None, "scene")
+        not args.qwen
+        or args.qwen.is_dir()
+        or args.qwen_adapter
+        or args.qwen_mode not in (None, "scene")
     ):
         parser.error("--compare-direct requires --qwen and --qwen-mode scene")
     rows = read_csv(args.input)

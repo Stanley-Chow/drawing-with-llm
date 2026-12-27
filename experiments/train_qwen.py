@@ -1,4 +1,4 @@
-"""Fit a GGUF LoRA to Qwen's decoder using teacher-forced drawing programs."""
+"""Fit a LoRA to Qwen's decoder using teacher-forced drawing programs."""
 
 import argparse
 import json
@@ -7,11 +7,19 @@ from pathlib import Path
 from time import perf_counter
 
 import torch
-from llama_cpp import Llama
 from torch import nn
 from torch.nn import functional as F
 
-from drawing_llm.program import BASIC, COMMANDS, VOCABULARY, fields, prefix, word_ids
+from drawing_llm.program import (
+    BASIC,
+    COMMANDS,
+    MULTI,
+    VOCABULARY,
+    choices_after,
+    fields,
+    prefix,
+    word_ids,
+)
 from experiments.program_data import datasets
 from experiments.qwen_layers import Block, Checkpoint, load_adapter, save_adapter
 
@@ -27,7 +35,11 @@ def encode(tokenizer, examples, commands=COMMANDS):
         slots = (commands, *fields(target[0]))
         labels.append(
             [
-                (len(prompt) - 1 + j, index[w], [index[s] for s in choices])
+                (
+                    len(prompt) - 1 + j,
+                    index[w],
+                    [index[s] for s in (choices_after(target[:j], choices) if j else choices)],
+                )
                 for j, (w, choices) in enumerate(zip(target, slots, strict=True))
             ]
         )
@@ -63,18 +75,37 @@ def train(args):
         raise ValueError("Rank, epochs and batch size must be positive")
     torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
+    args.out.mkdir(parents=True, exist_ok=True)
+    commands = BASIC if args.pilot else COMMANDS
+    if args.multi:
+        from experiments.multi_data import datasets as multi_datasets
+
+        training, dev = multi_datasets(args.seed)
+        commands = MULTI
+    else:
+        training, dev = datasets(args.seed, args.pilot, args.contrast)
+    if args.base.is_dir():
+        from experiments.qwen35_layers import prepare
+
+        if not args.multi or args.layers != 1 or args.resume:
+            raise ValueError("Qwen3.5 training uses --multi --layers 1 and a fresh adapter")
+        from drawing_llm.qwen35 import TextTokenizer
+
+        encoded = encode(TextTokenizer(args.base), training + dev, commands)
+        prepared = prepare(args, encoded[0], encoded[-1])
+    else:
+        from llama_cpp import Llama
+
+        with closing(Llama(model_path=str(args.base), vocab_only=True, verbose=False)) as tokenizer:
+            encoded = encode(tokenizer, training + dev, commands)
+        prepared = prepare_gguf(args, encoded[0], encoded[-1])
+    fit(args, len(training), len(dev), encoded[1:4], *prepared)
+
+
+def prepare_gguf(args, tokens, vocab):
     base = Checkpoint(args.base)
     if not 0 < args.layers <= base.depth:
         raise ValueError("Invalid decoder depth")
-    training, dev = datasets(args.seed, args.pilot, args.contrast)
-    with closing(Llama(model_path=str(args.base), vocab_only=True, verbose=False)) as tokenizer:
-        tokens, positions, targets, allowed, vocab = encode(
-            tokenizer, training + dev, BASIC if args.pilot else COMMANDS
-        )
-    args.out.mkdir(parents=True, exist_ok=True)
-    print(
-        f"Train {len(training)}, validation {len(dev)}, padded length {tokens.size(1)}", flush=True
-    )
     split = base.depth - args.layers
     hidden = cache_prefix(base, tokens, split, args.batch_size)
     layers = nn.Sequential(*(Block(base, i, args.rank) for i in range(split, base.depth)))
@@ -82,8 +113,23 @@ def train(args):
         load_adapter(layers, args.resume)
     norm = base.read("output_norm.weight")
     output = base.read("output.weight", vocab)
-    optimizer = torch.optim.AdamW(layers.parameters(), lr=args.lr)
-    trainable = sum(p.numel() for p in layers.parameters())
+
+    def normalize(x):
+        return F.rms_norm(x, (base.width,), norm, base.eps)
+
+    def save():
+        save_adapter(layers, args.out / "drawing-lora.gguf", args.rank)
+
+    return hidden, layers, normalize, output, save
+
+
+def fit(args, train_size, dev_size, labels, hidden, layers, normalize, output, save):
+    """Keep the optimizer, masked loss and checkpoint criterion common to both models."""
+    positions, targets, allowed = labels
+    params = [p for p in layers.parameters() if p.requires_grad]
+    optimizer = torch.optim.AdamW(params, lr=args.lr)
+    trainable = sum(p.numel() for p in params)
+    print(f"Train {train_size}, validation {dev_size}, padded length {hidden.size(1)}", flush=True)
     print(f"Training {trainable:,} projection parameters", flush=True)
 
     def batch(rows):
@@ -91,26 +137,28 @@ def train(args):
         activations = layers(hidden[rows, : int(pos.max()) + 1])
         states = activations[torch.arange(len(rows))[:, None], pos]
         # These are the original LM head rows for the legal next tokens.
-        logits = F.linear(F.rms_norm(states, (base.width,), norm, base.eps), output)
+        logits = F.linear(normalize(states), output)
         logits = logits.masked_fill(~allowed[rows], -1e9)
         expected = targets[rows]
         loss = F.cross_entropy(logits.flatten(0, 1), expected.flatten())
         correct = (logits.argmax(-1) == expected) | (expected == -100)
         return loss, int(correct.all(1).sum())
 
+    # The models consume different numbers of RNG draws during initialization.
+    order = torch.Generator().manual_seed(args.seed) if args.multi else None
     history = []
     best = float("inf")
-    validation = torch.arange(len(training), len(training) + len(dev))
+    validation = torch.arange(train_size, train_size + dev_size)
     for epoch in range(args.epochs + 1):
         start = perf_counter()
         if epoch:
-            for rows in torch.randperm(len(training)).split(args.batch_size):
+            for rows in torch.randperm(train_size, generator=order).split(args.batch_size):
                 optimizer.zero_grad(set_to_none=True)
                 loss, _ = batch(rows)
                 if not torch.isfinite(loss):
                     raise RuntimeError("Non-finite loss")
                 loss.backward()
-                torch.nn.utils.clip_grad_norm_(layers.parameters(), 1.0)
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
                 optimizer.step()
         with torch.no_grad():
             loss, exact = batch(validation)
@@ -123,15 +171,16 @@ def train(args):
         history.append(record)
         print(record, flush=True)
         if (epoch or args.resume) and loss.item() < best:
-            save_adapter(layers, args.out / "drawing-lora.gguf", args.rank)
+            save()
             best = loss.item()
         report = {
             "checkpoint": args.base.name,
             "pilot": args.pilot,
             "contrast": args.contrast,
+            "multi": args.multi,
             "resume": args.resume.name if args.resume else None,
-            "train": len(training),
-            "validation": len(dev),
+            "train": train_size,
+            "validation": dev_size,
             "layers": args.layers,
             "rank": args.rank,
             "lr": args.lr,
@@ -152,6 +201,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("runs/qwen"))
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument("--pilot", action="store_true", help="Use only the original seven commands")
+    stage.add_argument("--multi", action="store_true", help="Train the compositional command set")
     stage.add_argument(
         "--contrast", action="store_true", help="Train on role reversals and negatives"
     )

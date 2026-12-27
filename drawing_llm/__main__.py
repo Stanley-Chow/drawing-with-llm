@@ -13,9 +13,9 @@ from .svg import validate_svg
 
 
 def model_options(parser: argparse.ArgumentParser):
-    parser.add_argument("--qwen", type=Path, help="Qwen2.5 Instruct GGUF")
-    parser.add_argument("--qwen-mode", choices=["scene", "direct", "legacy", "program"])
-    parser.add_argument("--qwen-adapter", type=Path, help="Drawing LoRA GGUF, enables program mode")
+    parser.add_argument("--qwen", type=Path, help="Qwen2.5 GGUF or Qwen3.5-0.8B snapshot directory")
+    parser.add_argument("--qwen-mode", choices=["scene", "direct", "legacy", "program", "multi"])
+    parser.add_argument("--qwen-adapter", type=Path, help="Drawing LoRA GGUF or safetensors")
     parser.add_argument("--sd-mode", choices=["framed", "guided", "plain"], default="framed")
     parser.add_argument(
         "--include-baseline",
@@ -33,6 +33,12 @@ def model_options(parser: argparse.ArgumentParser):
 def load_qwen(args):
     if args.qwen_adapter and not args.qwen:
         raise ValueError("--qwen-adapter requires the --qwen base checkpoint")
+    if args.qwen and args.qwen.is_dir():
+        if args.qwen_mode not in (None, "multi"):
+            raise ValueError("Qwen3.5 supports --qwen-mode multi")
+        from .qwen35 import Qwen35
+
+        return Qwen35(args.qwen, args.qwen_adapter)
     if args.qwen:
         return Qwen(args.qwen, mode=args.qwen_mode, adapter=args.qwen_adapter)
     return None

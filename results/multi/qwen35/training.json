@@ -1,0 +1,60 @@
+{
+  "checkpoint": "qwen35",
+  "pilot": false,
+  "contrast": false,
+  "multi": true,
+  "resume": null,
+  "train": 968,
+  "validation": 160,
+  "layers": 1,
+  "rank": 16,
+  "lr": 0.0016,
+  "seed": 91,
+  "batch_size": 32,
+  "threads": 6,
+  "trainable": 401408,
+  "history": [
+    {
+      "epoch": 0,
+      "dev_loss": 1.242348,
+      "dev_exact": 5,
+      "seconds": 0.88
+    },
+    {
+      "epoch": 1,
+      "dev_loss": 0.280783,
+      "dev_exact": 75,
+      "seconds": 20.71
+    },
+    {
+      "epoch": 2,
+      "dev_loss": 0.133936,
+      "dev_exact": 116,
+      "seconds": 19.38
+    },
+    {
+      "epoch": 3,
+      "dev_loss": 0.117085,
+      "dev_exact": 121,
+      "seconds": 19.24
+    },
+    {
+      "epoch": 4,
+      "dev_loss": 0.088183,
+      "dev_exact": 133,
+      "seconds": 19.07
+    },
+    {
+      "epoch": 5,
+      "dev_loss": 0.078142,
+      "dev_exact": 136,
+      "seconds": 20.01
+    },
+    {
+      "epoch": 6,
+      "dev_loss": 0.074914,
+      "dev_exact": 139,
+      "seconds": 28.49
+    }
+  ]
+}

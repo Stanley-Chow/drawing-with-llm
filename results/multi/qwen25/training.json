@@ -1,0 +1,60 @@
+{
+  "checkpoint": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+  "pilot": false,
+  "contrast": false,
+  "multi": true,
+  "resume": null,
+  "train": 968,
+  "validation": 160,
+  "layers": 1,
+  "rank": 16,
+  "lr": 0.0016,
+  "seed": 91,
+  "batch_size": 32,
+  "threads": 6,
+  "trainable": 366592,
+  "history": [
+    {
+      "epoch": 0,
+      "dev_loss": 1.225012,
+      "dev_exact": 5,
+      "seconds": 0.96
+    },
+    {
+      "epoch": 1,
+      "dev_loss": 0.289408,
+      "dev_exact": 74,
+      "seconds": 15.75
+    },
+    {
+      "epoch": 2,
+      "dev_loss": 0.149637,
+      "dev_exact": 103,
+      "seconds": 18.68
+    },
+    {
+      "epoch": 3,
+      "dev_loss": 0.125263,
+      "dev_exact": 120,
+      "seconds": 17.32
+    },
+    {
+      "epoch": 4,
+      "dev_loss": 0.10478,
+      "dev_exact": 126,
+      "seconds": 12.98
+    },
+    {
+      "epoch": 5,
+      "dev_loss": 0.110303,
+      "dev_exact": 128,
+      "seconds": 18.29
+    },
+    {
+      "epoch": 6,
+      "dev_loss": 0.088383,
+      "dev_exact": 130,
+      "seconds": 22.34
+    }
+  ]
+}

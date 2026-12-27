@@ -12,7 +12,9 @@ def _object(color: str, name: str) -> str:
     fill = _COLORS[color]
     name = NAMES.get(name, name)
     if name not in MOTIFS:
-        return _shape(name, fill)
+        shape = _shape(name, fill)
+        # The heart's two lobes span 109 units, wider than the 100-unit object box.
+        return _place(shape, 0, 0, 0.91) if name == "heart" else shape
     accent = {
         "apple": "#27815a",
         "boat": "#fff4d4",
@@ -39,9 +41,15 @@ def _repeat(art: str, count: int) -> str:
     return "".join(copies)
 
 
-def _pair(relation: str, first: str, second: str) -> str:
+def _pair(
+    relation: str, first: str, second: str, first_size: str = "large", second_size: str = "large"
+) -> str:
+    # Keep each object inside its own half of the canvas, regardless of order.
+    scale = {"small": 0.85, "medium": 1.29, "large": 1.74}
     dx, dy = {"left": (-94, 0), "right": (94, 0), "above": (0, -94), "below": (0, 94)}[relation]
-    return _place(first, 200 + dx, 200 + dy, 1.74) + _place(second, 200 - dx, 200 - dy, 1.74)
+    return _place(first, 200 + dx, 200 + dy, scale[first_size]) + _place(
+        second, 200 - dx, 200 - dy, scale[second_size]
+    )
 
 
 def _mirror(left: str) -> str:
@@ -61,14 +69,16 @@ def _buttons(count: int, color: str, top: int, bottom: int) -> str:
     return "".join(buttons)
 
 
-def _garment(color: str, kind: str, count: int, button_color: str) -> str:
+def _garment(color: str, kind: str, count: int, button_color: str, *, pockets: bool = True) -> str:
     fabric = _COLORS[color]
     shade, light, seam = (_tone(fabric, tone) for tone in (-0.18, 0.21, -0.39))
     if kind == "shirt":
         # Short sleeves, a curved hem, a pointed collar and a single breast pocket.
         art = _mirror(_path(shade, "M126 71L83 93L22 176L83 216L118 163Z"))
         art += _path(fabric, "M99 85L156 56H244L301 85V321Q200 368 99 321Z")
-        art += _path(shade, "M187 80H213V344H187ZM232 137H282V178L257 191L232 178Z")
+        art += _path(shade, "M187 80H213V344H187Z")
+        if pockets:
+            art += _path(shade, "M232 137H282V178L257 191L232 178Z")
         art += _path(seam, "M151 54Q200 34 249 54L200 106Z")
         art += _mirror(_path(light, "M151 53L200 96L158 127L122 72Z"))
         art += _mirror(_line(light, 4, "M30 167L89 206"))
@@ -80,8 +90,10 @@ def _garment(color: str, kind: str, count: int, button_color: str) -> str:
         art += _path(seam, "M158 38Q200 23 242 38L200 151Z")
         art += _path(shade, "M185 120H215V363H185Z")
         art += _mirror(_path(light, "M158 37L200 148L118 92L144 81L122 70Z"))
-        art += _mirror(_path(shade, "M107 239L164 226L169 247L112 261Z"))
-        art += _mirror(_line(seam, 4, "M107 239L164 226M27 250L80 267"))
+        if pockets:
+            art += _mirror(_path(shade, "M107 239L164 226L169 247L112 261Z"))
+            art += _mirror(_line(seam, 4, "M107 239L164 226"))
+        art += _mirror(_line(seam, 4, "M27 250L80 267"))
         top, bottom = 162, 322
     elif kind == "jacket":
         # Cropped bomber with ribbed cuffs, high collar and angled zip pockets.
@@ -90,8 +102,10 @@ def _garment(color: str, kind: str, count: int, button_color: str) -> str:
         art += _path(shade, "M101 305H299V336H101ZM184 75H216V336H184Z")
         art += _path(seam, "M151 42Q200 57 249 42L241 90H159Z")
         art += _mirror(_path(light, "M151 42Q161 71 199 73V100L152 70ZM39 301H88V327H39Z"))
-        art += _mirror(_line(seam, 7, "M120 258L155 206"))
-        art += _mirror(_line(light, 3, "M128 260L161 211M111 313H177"))
+        if pockets:
+            art += _mirror(_line(seam, 7, "M120 258L155 206"))
+            art += _mirror(_line(light, 3, "M128 260L161 211"))
+        art += _mirror(_line(light, 3, "M111 313H177"))
         top, bottom = 117, 282
     else:  # knit cardigan
         art = _mirror(_path(shade, "M120 67L74 93Q52 110 38 189L26 301L84 309L119 170Z"))
@@ -101,8 +115,9 @@ def _garment(color: str, kind: str, count: int, button_color: str) -> str:
         art += _mirror(
             _path(light, "M153 46L200 154V341H185V158L136 56ZM26 298L83 306L78 332L22 324Z")
         )
-        art += _mirror(_path(shade, "M113 229H168V271Q141 298 113 271Z"))
-        art += _mirror(_line(light, 6, "M113 229H168"))
+        if pockets:
+            art += _mirror(_path(shade, "M113 229H168V271Q141 298 113 271Z"))
+            art += _mirror(_line(light, 6, "M113 229H168"))
         ribbing = "".join(f"M{x} 316v20" for x in range(109, 183, 8))
         art += _mirror(_line(seam, 2, ribbing))
         top, bottom = 171, 299
@@ -198,7 +213,6 @@ def _style(kind: str, color: str, detail: str, accent: str) -> str:
     fabric = _palette(color, "blue")
     default = "gold" if detail in {"belt", "buttons"} else "white"
     trim = _palette(accent, "navy" if fabric == default else default)
-    contrast = _COLORS[trim]
     if kind in GARMENTS:
         art = _garment(fabric, kind, 4 if detail == "buttons" else 0, trim)
     else:
@@ -206,6 +220,11 @@ def _style(kind: str, color: str, detail: str, accent: str) -> str:
         if detail == "checks" and kind in {"pants", "bib"}:
             return _fashion(f"{fabric} {name} with {trim} checks", {fabric, name, "checked"})
         art = _fashion(f"{fabric} {name} with {trim} {detail}", {fabric, name, detail})
+    return art + _detail(kind, detail, _COLORS[trim])
+
+
+def _detail(kind: str, detail: str, contrast: str) -> str:
+    art = ""
     if detail in {"checks", "stripes", "dots"}:
         art += _fabric(detail, contrast, kind)
     elif detail == "fur" and kind == "hat":
@@ -242,6 +261,27 @@ def _style(kind: str, color: str, detail: str, accent: str) -> str:
     elif detail == "buttons" and kind not in GARMENTS and kind not in {"pants", "bib"}:
         art += _buttons(3, contrast, 98, 172)
     return art
+
+
+def _outlined(art: str, color: str) -> str:
+    """Give tone-on-tone details a contrasting seam."""
+    edge = _tone(color, 0.45 if sum(bytes.fromhex(color[1:])) < 270 else -0.4)
+    return f'<g stroke="{edge}" stroke-width="2">{art}</g>'
+
+
+def _outfit(
+    kind: str, color: str, trim: str, trim_color: str, part: str, part_color: str, number: str
+) -> str:
+    art = _garment(color, kind, 0, part_color, pockets=False)
+    pattern = _detail(kind, trim, _COLORS[trim_color])
+    art += _outlined(pattern, _COLORS[color]) if trim_color == color else pattern
+    if part == "buttons":
+        # Leave the collar clear even when the model requests fur and six buttons.
+        return art + _buttons(NUMBERS.index(number) + 1, _COLORS[part_color], 171, 299)
+    accessory = _detail(kind, part, _COLORS[part_color])
+    if part_color in (trim_color, color):
+        accessory = _outlined(accessory, _COLORS[part_color])
+    return art + accessory
 
 
 def _pattern(color: str, shape: str, layout: str, accent: str, extra: str) -> str:
@@ -298,6 +338,10 @@ def render_program(tokens: tuple[str, ...]) -> str:
         color, first, other, second = args
         art = _pair(command, _object(color, first), _object(other, second))
         colors = (color, other)
+    elif command == "pair":
+        relation, size, color, first, other_size, other, second = args
+        art = _pair(relation, _object(color, first), _object(other, second), size, other_size)
+        colors = (color, other)
     elif command == "count":
         number, color, name = args
         art = _repeat(_object(color, name), NUMBERS.index(number) + 1)
@@ -310,6 +354,8 @@ def render_program(tokens: tuple[str, ...]) -> str:
         art, colors = _view(*args), ()
     elif command == "style":
         art, colors = _style(*args), (args[1],)
+    elif command == "outfit":
+        art, colors = _outfit(*args), (args[1],)
     elif command == "pattern":
         art, colors = _pattern(*args), (args[0], args[3])
     else:

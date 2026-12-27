@@ -50,28 +50,31 @@ class Qwen:
         adapter: Path | None = None,
     ):
         mode = mode or ("program" if adapter else "scene")
-        if mode not in {"scene", "direct", "legacy", "program"}:
+        if mode not in {"scene", "direct", "legacy", "program", "multi"}:
             raise ValueError(f"Unknown Qwen mode: {mode}")
-        if adapter and mode != "program":
-            raise ValueError("The drawing adapter requires program mode")
+        if adapter and mode not in ("program", "multi"):
+            raise ValueError("The drawing adapter requires program or multi mode")
+        if adapter and adapter.suffix != ".gguf":
+            raise ValueError("Qwen2.5 requires a GGUF adapter")
         from llama_cpp import Llama
 
         self.mode = mode
         self.llm = Llama(
             model_path=str(weights),
             lora_path=str(adapter) if adapter else None,
-            n_ctx=256 if mode == "program" else 2048,
+            n_ctx=256 if mode in ("program", "multi") else 2048,
             n_threads=threads,
             n_threads_batch=threads,
             verbose=False,
         )
 
     def __call__(self, prompt: str) -> str:
-        if self.mode == "program":
-            from .program import generate_program, grounded
+        if self.mode in ("program", "multi"):
+            from .program import COMMANDS, MULTI, generate_program, grounded
             from .program_render import render_program
 
-            command = generate_program(self.llm, prompt)
+            commands = MULTI if self.mode == "multi" else COMMANDS
+            command = generate_program(self.llm, prompt, commands)
             if not grounded(prompt, command):
                 raise ValueError("Qwen declined or proposed unsupported drawing attributes")
             return render_program(command)

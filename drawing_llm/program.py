@@ -102,6 +102,10 @@ LAYOUTS = ("grid", "spiral", "layers", "scatter", "row", "mix", "threads")
 EXTRAS = (*SHAPES, "sheet", "string", "none")
 BASIC = (*RELATIONS, "count", "wear", "skip")
 COMMANDS = (*BASIC, "view", "style", "pattern")
+MULTI = (*COMMANDS, "outfit", "pair")
+SIZES = ("small", "medium", "large")
+TRIMS = ("checks", "stripes", "dots", "fur")
+PARTS = ("buttons", "pocket", "belt")
 NAMES = {
     "hex": "hexagon",
     "pot": "teapot",
@@ -133,16 +137,25 @@ def fields(command: str):
         return CLOTHES, PALETTE, DETAILS, PALETTE
     if command == "pattern":
         return PALETTE, SHAPES, LAYOUTS, PALETTE, EXTRAS
+    if command == "outfit":
+        return GARMENTS, COLORS, TRIMS, COLORS, PARTS, COLORS, (*NUMBERS, "none")
+    if command == "pair":
+        return RELATIONS, SIZES, COLORS, OBJECTS, SIZES, COLORS, OBJECTS
     if command == "skip":
         return ()
     raise ValueError(f"Unknown drawing command {command!r}")
 
 
 VOCABULARY = tuple(
-    dict.fromkeys(
-        [*COMMANDS, *(word for cmd in COMMANDS for choices in fields(cmd) for word in choices)]
-    )
+    dict.fromkeys([*MULTI, *(word for cmd in MULTI for choices in fields(cmd) for word in choices)])
 )
+
+
+def choices_after(tokens, choices):
+    """Only the button part carries a count, in the final outfit slot."""
+    if tokens[0] == "outfit" and len(tokens) == 7:
+        return NUMBERS if tokens[5] == "buttons" else ("none",)
+    return choices
 
 
 def validate_program(tokens: tuple[str, ...]) -> None:
@@ -150,7 +163,8 @@ def validate_program(tokens: tuple[str, ...]) -> None:
         raise ValueError("Empty drawing command")
     schema = fields(tokens[0])
     if len(tokens) != len(schema) + 1 or any(
-        word not in options for word, options in zip(tokens[1:], schema)
+        word not in choices_after(tokens[:i], options)
+        for i, (word, options) in enumerate(zip(tokens[1:], schema), 1)
     ):
         raise ValueError(f"Invalid drawing command {tokens!r}")
 
@@ -182,6 +196,9 @@ _FORMS = {
     "scatter": ("scattering", "scattered"),
     "string": ("thread", "threads"),
     "threads": ("thread", "threaded", "interwoven", "woven"),
+    "small": ("tiny", "little"),
+    "large": ("big", "huge"),
+    "medium": ("midsize", "mid"),
 }
 
 
@@ -192,7 +209,7 @@ def grounded(description: str, command: tuple[str, ...]) -> bool:
     words = set(re.findall("[a-z0-9]+", description[:240].lower()))
     if command[0] == "wear" and words.isdisjoint({"button", "buttons"}):
         return False
-    for token in command[1:]:
+    for token in command[2 if command[0] == "pair" else 1 :]:
         # The grammar permits implicit daylight, clear skies, plain fabric,
         # unspecified colors, and a combination without an explicit layout.
         if token in {"natural", "day", "clear", "none", "mix"}:
@@ -243,5 +260,5 @@ def decode_program(llm, ids: dict[str, int], commands=COMMANDS) -> tuple[str, ..
     tokens = [choose(commands)]
     for options in fields(tokens[0]):
         llm.eval([ids[tokens[-1]]])
-        tokens.append(choose(options))
+        tokens.append(choose(choices_after(tokens, options)))
     return tuple(tokens)

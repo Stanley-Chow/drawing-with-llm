@@ -5,7 +5,10 @@
 /runs/
 *.gguf
 !/results/qwen/drawing-lora.gguf
+!/results/multi/qwen25/drawing-lora.gguf
+!/results/multi/resume25/drawing-lora.gguf
 *.safetensors
+!/results/multi/qwen35/drawing-lora.safetensors
 *.onnx
 __pycache__/
 *.egg-info/

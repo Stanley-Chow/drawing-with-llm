@@ -1,0 +1,65 @@
+split,description,program
+unseen,A teal coat with white fur trim and a brown belt.,outfit coat teal fur white belt brown none
+unseen,A black belt cinches a red jacket edged in gray fur.,outfit jacket red fur gray belt black none
+unseen,"Trim a navy cardigan with silver fur, then add a pink belt.",outfit knit navy fur silver belt pink none
+unseen,Give the green shirt a gold belt and a collar of black fur.,outfit shirt green fur black belt gold none
+unseen,A yellow shirt with blue polka dots and four red buttons.,outfit shirt yellow dots blue buttons red four
+unseen,Two gold buttons fasten a black coat covered in white dots.,outfit coat black dots white buttons gold two
+unseen,"On a purple jacket, scatter pink dots and sew on six silver buttons.",outfit jacket purple dots pink buttons silver six
+unseen,The orange cardigan has one brown button amid a pattern of green dots.,outfit knit orange dots green buttons brown one
+unseen,A gray jacket patterned with navy checks has a crimson pocket.,outfit jacket gray checks navy pocket crimson none
+unseen,Sew a white pocket onto a blue shirt with black checks.,outfit shirt blue checks black pocket white none
+unseen,"For the brown cardigan, use orange checks and a teal pocket.",outfit knit brown checks orange pocket teal none
+unseen,The pocket on a pink coat with green checks is yellow.,outfit coat pink checks green pocket yellow none
+familiar,A white shirt with red checks and three navy buttons.,outfit shirt white checks red buttons navy three
+familiar,Five silver buttons run down a green cardigan patterned with brown checks.,outfit knit green checks brown buttons silver five
+familiar,"On a gray jacket, add purple stripes and one black button.",outfit jacket gray stripes purple buttons black one
+familiar,The teal coat has four orange buttons and white stripes.,outfit coat teal stripes white buttons orange four
+familiar,Close the crimson coat with six black buttons and trim it with gold fur.,outfit coat crimson fur gold buttons black six
+familiar,A brown jacket edged in pink fur fastens with two blue buttons.,outfit jacket brown fur pink buttons blue two
+familiar,A silver belt wraps around a black cardigan with yellow checks.,outfit knit black checks yellow belt silver none
+familiar,Give a navy shirt green stripes and a white belt.,outfit shirt navy stripes green belt white none
+familiar,"For the blue jacket with gold dots, make the belt red.",outfit jacket blue dots gold belt red none
+familiar,A pink pocket stands out against a purple shirt covered in gray dots.,outfit shirt purple dots gray pocket pink none
+familiar,The red cardigan has a yellow pocket and black stripes.,outfit knit red stripes black pocket yellow none
+familiar,Edge an orange coat in brown fur and add a navy pocket.,outfit coat orange fur brown pocket navy none
+unseen,A small silver moon hangs above a large navy mountain.,pair above small silver moon large navy mountain
+unseen,"Above a small green tree, draw a large white cloud.",pair below small green tree large white cloud
+unseen,Set a small blue cup to the left of a large yellow teapot.,pair left small blue cup large yellow pot
+unseen,A small red circle has a large black square on its left.,pair right small red circle large black square
+unseen,"Below a large orange balloon, place a medium-sized gray car.",pair above large orange balloon medium gray car
+unseen,A large brown dog sits below a medium pink butterfly.,pair below large brown dog medium pink butterfly
+unseen,A large gold star is on the left and a medium purple heart is on the right.,pair left large gold star medium purple heart
+unseen,A large teal boat floats to the right of a medium white fish.,pair right large teal boat medium white fish
+unseen,A medium crimson umbrella opens above a small black cat.,pair above medium crimson umbrella small black cat
+unseen,"Start with a medium yellow flower, then draw a small blue bird above it.",pair below medium yellow flower small blue bird
+unseen,To the right of a medium silver bicycle stands a small brown house.,pair left medium silver bicycle small brown house
+unseen,Place a medium navy rectangle just right of a small orange triangle.,pair right medium navy rectangle small orange triangle
+familiar,A small pink heart floats above a small gray ring.,pair above small pink heart small gray ring
+familiar,Put a small red apple to the left of a small green cup.,pair left small red apple small green cup
+familiar,A small purple mushroom grows below a medium-sized orange butterfly.,pair below small purple mushroom medium orange butterfly
+familiar,"To the left of a small white dog, add a medium black cat.",pair right small white dog medium black cat
+familiar,A medium blue diamond has a medium green oval directly below it.,pair above medium blue diamond medium green oval
+familiar,A medium brown fox stands to the right of a medium gold flower.,pair right medium brown fox medium gold flower
+familiar,"Above a medium gray boat, draw a large crimson sun.",pair below medium gray boat large crimson sun
+familiar,"Start with a medium teal sphere, then put a large silver cone on its right.",pair left medium teal sphere large silver cone
+familiar,Place a large yellow umbrella above a small navy bicycle.,pair above large yellow umbrella small navy bicycle
+familiar,A large white rocket is to the left of a small red star.,pair left large white rocket small red star
+familiar,A large black triangle sits below a large pink hexagon.,pair below large black triangle large pink hex
+familiar,"Draw a large orange tree on the right, with a large blue house to its left.",pair right large orange tree large blue house
+control,A blue cardigan closes with three yellow buttons.,wear blue knit three yellow
+control,One white button holds the purple jacket shut.,wear purple jacket one white
+control,Give the gray shirt six crimson buttons.,wear gray shirt six crimson
+control,Four brown buttons run down the front of a green coat.,wear green coat four brown
+control,A gold belt circles the waist of a teal dress.,style dress teal belt gold
+control,Add red fringe to the ends of a black scarf.,style scarf black fringe red
+control,A navy skirt patterned with white checks.,style skirt navy checks white
+control,The pocket on a pair of orange overalls is blue.,style bib orange pocket blue
+control,A pink balloon floats above a brown bicycle.,above pink balloon brown bicycle
+control,"Above a silver car, put a green umbrella.",below silver car green umbrella
+control,A red cone stands to the left of a navy sphere.,left red cone navy sphere
+control,To the left of a yellow bird sits a purple cat.,right yellow bird purple cat
+control,Draw a gold crown resting on a stack of old books.,skip
+control,A white bird perches on a branch between a red apple and a green pear.,skip
+control,A seamstress is cutting out a paper pattern for a wedding gown.,skip
+control,"Place a blue cup inside a glass bowl, then balance a spoon across the rim.",skip

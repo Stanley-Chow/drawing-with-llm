@@ -59,6 +59,34 @@ python -m experiments.prompts --input path/to/train.csv --out runs/check/public 
 python -m experiments.retrieval runs/check/public --input path/to/train.csv --siglip models/siglip
 ```
 
+## Compare Qwen2.5 and Qwen3.5 on multiple attributes
+
+Follow the Qwen2.5 setup above for the GGUF checkpoint. Qwen3.5 uses the text decoder and tokenizer of the [official 0.8B snapshot](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). The commands below run on CPU from the repository root. For inference with only Qwen3.5, install the `qwen35` extra alone.
+
+```sh
+python -m pip install -e ".[train,qwen35]"
+hf download Qwen/Qwen3.5-0.8B config.json tokenizer.json model.safetensors-00001-of-00001.safetensors --revision 2fc06364715b967f1860aea9cf38778875588b17 --local-dir models/qwen35
+```
+
+The first two runs start from the respective base weights. They share the prompt order, vocabulary, seed, rank, learning rate and checkpoint selection rule. The third run continues training the earlier two-block Qwen2.5 adapter. It uses a smaller learning rate to preserve the earlier tasks.
+
+```sh
+python -m experiments.train_qwen --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --multi --seed 91 --layers 1 --lr 0.0016 --epochs 6 --out runs/multi25
+python -m experiments.train_qwen --base models/qwen35 --multi --seed 91 --layers 1 --lr 0.0016 --epochs 6 --out runs/multi35
+python -m experiments.train_qwen --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --multi --seed 91 --layers 2 --lr 0.0008 --epochs 4 --resume results/qwen/drawing-lora.gguf --out runs/resume25
+```
+
+To reproduce the comparison using the released adapters, run the following commands. `--original` limits the old adapter to its original commands. Omitting it with the same adapter tests whether access to the new vocabulary alone helps. To test freshly trained weights, replace the corresponding `--adapter` arguments with paths under `runs`.
+
+```sh
+python -m experiments.multi_eval --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --adapter results/qwen/drawing-lora.gguf --original --out runs/compare/original
+python -m experiments.multi_eval --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --adapter results/qwen/drawing-lora.gguf --out runs/compare/open25
+python -m experiments.multi_eval --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --adapter results/multi/qwen25/drawing-lora.gguf --out runs/compare/qwen25
+python -m experiments.multi_eval --base models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --adapter results/multi/resume25/drawing-lora.gguf --out runs/compare/resume25
+python -m experiments.multi_eval --base models/qwen35 --adapter results/multi/qwen35/drawing-lora.safetensors --out runs/compare/qwen35
+python -m experiments.qwen_gallery runs/compare --cases unseen:7 unseen:8 unseen:16 familiar:19 --out runs/compare/comparison.png
+```
+
 ## Compare methods on the same prompts
 
 Use the scene planner and the direct decoder with one loaded Qwen model. The three diffusion tracers share one SD-Turbo image per seed. The following commands evaluate both routes, score the actual renders and replay the original two-style comparison using the saved first-run report.

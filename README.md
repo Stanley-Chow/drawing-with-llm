@@ -2,7 +2,7 @@
 
 Generate a small SVG from an English description. This project compares fine-tuned and frozen Qwen, SD-Turbo with three vector tracers, and a weights-free scene grammar for the [Kaggle challenge](https://www.kaggle.com/competitions/drawing-with-llms).
 
-**Fine-tuned Qwen.** The [drawing adapter](results/qwen/drawing-lora.gguf) changes attention and feed-forward projections in Qwen2.5-Coder-0.5B-Instruct. Qwen generates a drawing command and a deterministic renderer compiles it to SVG. See the [held-out comparisons and limitations](results/qwen/README.md) and [CPU training instructions](experiments/README.md#fine-tune-qwen-on-cpu).
+**Fine-tuned Qwen.** The [Qwen2.5 and Qwen3.5 comparison](results/multi/README.md) tests garments with two independent details and object pairs with different sizes. Qwen generates a command and a deterministic renderer compiles it to SVG. The [earlier Qwen2.5 adapter](results/qwen/README.md) is still available for the original grammar.
 
 ![Original Qwen, constrained direct SVG, scene planner and two diffusion methods on four prompts](results/v2/comparison-3.png)
 
@@ -30,6 +30,17 @@ python -m drawing_llm trace sketch.png --method primitives -o runs/primitives.sv
 python -m drawing_llm trace sketch.png --method refined -o runs/refined.svg
 ```
 
+## Draw a garment with multiple details
+
+Follow the [local model setup](experiments/README.md#compare-qwen25-and-qwen35-on-multiple-attributes) for the checkpoint you want to use. Both commands run offline with a base model and a single adapter.
+
+```sh
+python -m drawing_llm draw "Give the navy coat a white fur collar and three gold buttons." --qwen models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --qwen-mode multi --qwen-adapter results/multi/resume25/drawing-lora.gguf -o runs/coat25.svg
+python -m drawing_llm draw "Give the navy coat a white fur collar and three gold buttons." --qwen models/qwen35 --qwen-adapter results/multi/qwen35/drawing-lora.safetensors -o runs/coat35.svg
+```
+
+Use `--qwen-mode multi` for the expanded Qwen2.5 grammar. A Qwen3.5 checkpoint directory selects it automatically. Each model can decline a request, in which case the application tries the procedural renderer.
+
 ## Recommended configuration
 
 Follow the [model setup](experiments/README.md) once. Prediction runs locally. For recognized objects and precise layouts, try the scene planner. For an open-ended prompt, use diffusion. Add both options to rank both routes together.
@@ -56,7 +67,7 @@ svg = model.predict("a lighthouse overlooking the ocean")
 
 | Route | Implementation | Main limitation |
 | --- | --- | --- |
-| [Qwen with LoRA](drawing_llm/program.py) | Fine-tuned Qwen issues commands for two-object relations, counts, clothing, landscapes and patterns. The [renderer](drawing_llm/program_render.py) reads the command alone. | Unsupported requests may yield partial drawings. Only one clothing detail fits. |
+| [Qwen with LoRA](drawing_llm/program.py) | Fine-tuned Qwen issues commands for two-object relations, counts, clothing, landscapes and patterns. The [renderer](drawing_llm/program_render.py) reads the command alone. | The expanded outfit command supports one trim and one accessory. More complex requests can yield partial drawings. |
 | [Qwen scene planner](drawing_llm/scene.py) | Qwen chooses a subject, palette, setting and arrangement. The compiler preserves explicit attributes and assembles SVG from [24 motifs](drawing_llm/motifs.py), scenery, clothing and geometry. | The vocabulary is finite. Unfamiliar subjects may become unrelated icons. |
 | [Qwen direct](drawing_llm/direct.py) | With `--qwen-mode direct`, Qwen emits SVG coordinates within prompt-specific grammar rules. `--qwen-mode legacy` restores free-form completion. | The hand-written bounds constrain the silhouettes and some details are missed. |
 | [SD-Turbo and refined tracing](drawing_llm/refine.py) | Try several palettes and polygon tolerances, compare rendered error and refit visible colors by least squares. | Additional CPU work, and some images are closer with simpler shapes. |
