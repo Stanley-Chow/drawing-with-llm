@@ -1,0 +1,81 @@
+family,description,expected,qwen_scene,constant,unordered,tiny,tiny_or_scene,qwen_direction,clip_correct,clip_reversed,held_out_syntax
+literal,a crimson triangle above a teal square,above,above,above,abstain,above,above,above,0.321003,0.32323,abstain
+literal,a crimson triangle below a teal square,below,below,below,abstain,below,below,below,0.324644,0.319919,abstain
+literal,a crimson triangle left of a teal square,left,left,left,left,left,left,left,0.313973,0.316146,left
+literal,a crimson triangle right of a teal square,right,right,right,right,right,right,above,0.315169,0.312108,right
+fronted,below a crimson triangle is a teal square,above,below,below,abstain,above,above,below,0.314178,0.320809,abstain
+fronted,above a crimson triangle is a teal square,below,above,above,abstain,below,below,above,0.323261,0.318529,abstain
+fronted,to the right of a crimson triangle is a teal square,left,right,right,right,left,left,above,0.298735,0.301906,abstain
+fronted,to the left of a crimson triangle is a teal square,right,left,left,left,right,right,left,0.30657,0.303317,abstain
+separated,a crimson triangle at the top and a teal square at the bottom,above,above,above,abstain,above,above,above,0.311405,0.315887,abstain
+separated,a crimson triangle at the bottom and a teal square at the top,below,above,above,abstain,below,below,above,0.315256,0.31313,abstain
+separated,a crimson triangle on the left and a teal square on the right,left,right,right,abstain,left,left,above,0.32081,0.324889,left
+separated,a crimson triangle on the right and a teal square on the left,right,right,right,abstain,right,right,above,0.318428,0.314865,right
+paraphrase,a crimson triangle positioned high over a teal square,above,above,above,above,above,above,above,0.313878,0.318132,abstain
+paraphrase,a crimson triangle positioned far beneath a teal square,below,below,below,below,below,below,above,0.323461,0.316976,abstain
+paraphrase,a crimson triangle immediately to the left of a teal square,left,left,left,left,left,left,left,0.315393,0.317733,left
+paraphrase,a crimson triangle immediately to the right of a teal square,right,right,right,right,right,right,right,0.309204,0.306238,right
+compass,a crimson triangle north of a teal square,above,left,left,abstain,abstain,left,above,0.318715,0.323443,abstain
+compass,a crimson triangle south of a teal square,below,left,left,abstain,abstain,left,above,0.323954,0.317021,abstain
+compass,a crimson triangle west of a teal square,left,above,left,abstain,abstain,above,above,0.311453,0.314772,abstain
+compass,a crimson triangle east of a teal square,right,left,left,abstain,abstain,left,above,0.314269,0.312083,abstain
+literal,a blue diamond above a yellow star,above,above,above,abstain,above,above,above,0.297815,0.307013,abstain
+literal,a blue diamond below a yellow star,below,below,below,abstain,below,below,below,0.302143,0.292938,abstain
+literal,a blue diamond left of a yellow star,left,left,left,left,left,left,left,0.310493,0.303707,left
+literal,a blue diamond right of a yellow star,right,right,right,right,right,right,above,0.298247,0.306513,right
+fronted,below a blue diamond is a yellow star,above,below,below,abstain,above,above,below,0.298392,0.307697,abstain
+fronted,above a blue diamond is a yellow star,below,above,above,abstain,below,below,above,0.315042,0.305431,abstain
+fronted,to the right of a blue diamond is a yellow star,left,right,right,right,left,left,above,0.308094,0.301244,abstain
+fronted,to the left of a blue diamond is a yellow star,right,left,left,left,right,right,left,0.304236,0.311246,abstain
+separated,a blue diamond at the top and a yellow star at the bottom,above,above,above,abstain,above,above,above,0.299544,0.306019,abstain
+separated,a blue diamond at the bottom and a yellow star at the top,below,above,above,abstain,below,below,above,0.308914,0.299976,abstain
+separated,a blue diamond on the left and a yellow star on the right,left,right,right,abstain,left,left,above,0.324879,0.317193,left
+separated,a blue diamond on the right and a yellow star on the left,right,right,right,abstain,right,right,above,0.312384,0.321512,right
+paraphrase,a blue diamond positioned high over a yellow star,above,above,above,above,above,above,above,0.301711,0.308143,abstain
+paraphrase,a blue diamond positioned far beneath a yellow star,below,below,below,below,below,below,below,0.306415,0.298037,abstain
+paraphrase,a blue diamond immediately to the left of a yellow star,left,left,left,left,left,left,left,0.309166,0.300294,left
+paraphrase,a blue diamond immediately to the right of a yellow star,right,right,right,right,right,right,right,0.293987,0.303714,right
+compass,a blue diamond north of a yellow star,above,left,left,abstain,abstain,left,above,0.290446,0.299767,abstain
+compass,a blue diamond south of a yellow star,below,left,left,abstain,abstain,left,above,0.302705,0.293218,abstain
+compass,a blue diamond west of a yellow star,left,above,left,abstain,abstain,above,above,0.304884,0.299648,abstain
+compass,a blue diamond east of a yellow star,right,left,left,abstain,abstain,left,above,0.299096,0.305612,abstain
+literal,a purple oval above a green heart,above,above,above,abstain,above,above,above,0.355332,0.355663,abstain
+literal,a purple oval below a green heart,below,below,below,abstain,below,below,below,0.354171,0.35328,abstain
+literal,a purple oval left of a green heart,left,left,left,left,left,left,left,0.355877,0.365533,left
+literal,a purple oval right of a green heart,right,right,right,right,right,right,above,0.362437,0.352563,right
+fronted,below a purple oval is a green heart,above,below,below,abstain,above,above,below,0.354408,0.350817,abstain
+fronted,above a purple oval is a green heart,below,above,above,abstain,below,below,above,0.350129,0.354481,abstain
+fronted,to the right of a purple oval is a green heart,left,right,right,right,left,left,right,0.341474,0.350814,abstain
+fronted,to the left of a purple oval is a green heart,right,left,left,left,right,right,left,0.363619,0.352473,abstain
+separated,a purple oval at the top and a green heart at the bottom,above,above,above,abstain,above,above,above,0.339982,0.342377,abstain
+separated,a purple oval at the bottom and a green heart at the top,below,above,above,abstain,below,below,above,0.341914,0.340302,abstain
+separated,a purple oval on the left and a green heart on the right,left,right,right,abstain,left,left,left,0.356496,0.371916,left
+separated,a purple oval on the right and a green heart on the left,right,right,right,abstain,right,right,right,0.377142,0.363365,right
+paraphrase,a purple oval positioned high over a green heart,above,above,above,above,above,above,above,0.353683,0.353056,abstain
+paraphrase,a purple oval positioned far beneath a green heart,below,below,below,below,below,below,below,0.341271,0.34265,abstain
+paraphrase,a purple oval immediately to the left of a green heart,left,left,left,left,left,left,left,0.355318,0.367041,left
+paraphrase,a purple oval immediately to the right of a green heart,right,right,right,right,right,right,right,0.351216,0.341099,right
+compass,a purple oval north of a green heart,above,left,left,abstain,abstain,left,above,0.346027,0.345825,abstain
+compass,a purple oval south of a green heart,below,left,left,abstain,abstain,left,above,0.346369,0.347928,abstain
+compass,a purple oval west of a green heart,left,left,left,abstain,abstain,left,above,0.350265,0.359359,abstain
+compass,a purple oval east of a green heart,right,left,left,abstain,abstain,left,above,0.363101,0.352757,abstain
+literal,a pink circle above a navy rectangle,above,above,above,abstain,above,above,above,0.314063,0.318335,abstain
+literal,a pink circle below a navy rectangle,below,below,below,abstain,below,below,below,0.315087,0.309802,abstain
+literal,a pink circle left of a navy rectangle,left,left,left,left,left,left,left,0.305869,0.308009,left
+literal,a pink circle right of a navy rectangle,right,right,right,right,right,right,above,0.304021,0.302067,right
+fronted,below a pink circle is a navy rectangle,above,below,below,abstain,above,above,below,0.297593,0.304406,abstain
+fronted,above a pink circle is a navy rectangle,below,above,above,abstain,below,below,above,0.31105,0.306143,abstain
+fronted,to the right of a pink circle is a navy rectangle,left,right,right,right,left,left,right,0.291303,0.294446,abstain
+fronted,to the left of a pink circle is a navy rectangle,right,left,left,left,right,right,left,0.297609,0.294459,abstain
+separated,a pink circle at the top and a navy rectangle at the bottom,above,above,above,abstain,above,above,above,0.293635,0.300858,abstain
+separated,a pink circle at the bottom and a navy rectangle at the top,below,above,above,abstain,below,below,above,0.307675,0.300862,abstain
+separated,a pink circle on the left and a navy rectangle on the right,left,right,right,abstain,left,left,above,0.302395,0.307285,left
+separated,a pink circle on the right and a navy rectangle on the left,right,right,right,abstain,right,right,right,0.302706,0.298619,right
+paraphrase,a pink circle positioned high over a navy rectangle,above,above,above,above,above,above,above,0.290654,0.299093,abstain
+paraphrase,a pink circle positioned far beneath a navy rectangle,below,below,below,below,below,below,below,0.305798,0.296962,abstain
+paraphrase,a pink circle immediately to the left of a navy rectangle,left,left,left,left,left,left,left,0.297146,0.29816,left
+paraphrase,a pink circle immediately to the right of a navy rectangle,right,right,right,right,right,right,right,0.287766,0.286738,right
+compass,a pink circle north of a navy rectangle,above,above,left,abstain,abstain,above,above,0.313854,0.318934,abstain
+compass,a pink circle south of a navy rectangle,below,left,left,abstain,abstain,left,above,0.315715,0.310463,abstain
+compass,a pink circle west of a navy rectangle,left,above,left,abstain,abstain,above,above,0.306551,0.3084,abstain
+compass,a pink circle east of a navy rectangle,right,left,left,abstain,abstain,left,above,0.312054,0.309746,abstain

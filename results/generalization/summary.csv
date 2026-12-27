@@ -1,0 +1,8 @@
+family,n,qwen_scene,constant,unordered,tiny,tiny_or_scene,qwen_direction,held_out_syntax,clip_prefers_correct
+literal,16,16,16,8,16,16,12,8,8
+paraphrase,16,16,16,16,16,16,15,8,8
+fronted,16,0,0,0,16,16,0,0,8
+separated,16,8,8,0,16,16,7,8,8
+compass,16,2,4,0,0,2,4,0,8
+all,80,42,44,24,64,66,38,24,40
+holdout,24,15,15,11,20,20,18,,9

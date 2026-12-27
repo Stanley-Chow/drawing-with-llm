@@ -1,0 +1,145 @@
+description,subject,color,accent,setting,layout
+a crimson triangle above a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle below a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle left of a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle right of a teal square,triangle,indigo,teal,meadow,row
+below a crimson triangle is a teal square,triangle,indigo,teal,meadow,column
+above a crimson triangle is a teal square,triangle,indigo,teal,meadow,scattered
+to the right of a crimson triangle is a teal square,triangle,indigo,teal,meadow,row
+to the left of a crimson triangle is a teal square,triangle,indigo,teal,meadow,column
+a crimson triangle at the top and a teal square at the bottom,triangle,indigo,teal,meadow,column
+a crimson triangle at the bottom and a teal square at the top,triangle,teal,teal,meadow,row
+a crimson triangle on the left and a teal square on the right,triangle,teal,teal,meadow,row
+a crimson triangle on the right and a teal square on the left,triangle,teal,teal,meadow,row
+a crimson triangle positioned high over a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle positioned far beneath a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle immediately to the left of a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle immediately to the right of a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle north of a teal square,triangle,indigo,teal,meadow,row
+a crimson triangle south of a teal square,triangle,indigo,teal,sunset,row
+a crimson triangle west of a teal square,triangle,indigo,teal,meadow,column
+a crimson triangle east of a teal square,triangle,indigo,teal,meadow,row
+a blue diamond above a yellow star,star,indigo,blue,sky,column
+a blue diamond below a yellow star,star,indigo,blue,sunset,row
+a blue diamond left of a yellow star,star,indigo,yellow,sky,column
+a blue diamond right of a yellow star,star,indigo,yellow,sky,row
+below a blue diamond is a yellow star,star,indigo,yellow,meadow,column
+above a blue diamond is a yellow star,star,indigo,blue,sky,column
+to the right of a blue diamond is a yellow star,star,indigo,indigo,meadow,column
+to the left of a blue diamond is a yellow star,star,indigo,indigo,meadow,column
+a blue diamond at the top and a yellow star at the bottom,star,indigo,blue,sky,column
+a blue diamond at the bottom and a yellow star at the top,star,indigo,blue,sunset,column
+a blue diamond on the left and a yellow star on the right,star,indigo,blue,meadow,column
+a blue diamond on the right and a yellow star on the left,star,indigo,indigo,meadow,column
+a blue diamond positioned high over a yellow star,star,indigo,blue,sky,column
+a blue diamond positioned far beneath a yellow star,star,indigo,blue,sunset,column
+a blue diamond immediately to the left of a yellow star,star,indigo,yellow,meadow,column
+a blue diamond immediately to the right of a yellow star,star,indigo,yellow,meadow,column
+a blue diamond north of a yellow star,star,indigo,blue,sky,row
+a blue diamond south of a yellow star,star,indigo,blue,sunset,row
+a blue diamond west of a yellow star,star,indigo,blue,sunset,column
+a blue diamond east of a yellow star,star,indigo,blue,sky,row
+a purple oval above a green heart,oval,purple,indigo,sky,grid
+a purple oval below a green heart,heart,indigo,purple,sunset,grid
+a purple oval left of a green heart,oval,purple,green,meadow,grid
+a purple oval right of a green heart,heart,indigo,purple,sunset,grid
+below a purple oval is a green heart,heart,indigo,purple,meadow,grid
+above a purple oval is a green heart,heart,indigo,purple,meadow,grid
+to the right of a purple oval is a green heart,heart,indigo,purple,meadow,grid
+to the left of a purple oval is a green heart,heart,indigo,purple,meadow,grid
+a purple oval at the top and a green heart at the bottom,oval,purple,green,sunset,grid
+a purple oval at the bottom and a green heart at the top,oval,purple,green,sunset,center
+a purple oval on the left and a green heart on the right,oval,purple,green,meadow,column
+a purple oval on the right and a green heart on the left,oval,purple,green,meadow,column
+a purple oval positioned high over a green heart,heart,indigo,purple,sunset,grid
+a purple oval positioned far beneath a green heart,heart,indigo,purple,ocean,row
+a purple oval immediately to the left of a green heart,heart,indigo,purple,ocean,row
+a purple oval immediately to the right of a green heart,heart,indigo,purple,sunset,grid
+a purple oval north of a green heart,heart,indigo,purple,ocean,center
+a purple oval south of a green heart,heart,indigo,purple,ocean,row
+a purple oval west of a green heart,oval,purple,indigo,sky,row
+a purple oval east of a green heart,oval,purple,indigo,sky,row
+a pink circle above a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle below a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle left of a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle right of a navy rectangle,circle,indigo,navy,meadow,column
+below a pink circle is a navy rectangle,circle,indigo,navy,meadow,column
+above a pink circle is a navy rectangle,circle,indigo,navy,meadow,column
+to the right of a pink circle is a navy rectangle,circle,indigo,navy,meadow,column
+to the left of a pink circle is a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle at the top and a navy rectangle at the bottom,circle,indigo,navy,ocean,column
+a pink circle at the bottom and a navy rectangle at the top,circle,indigo,navy,ocean,column
+a pink circle on the left and a navy rectangle on the right,circle,indigo,navy,meadow,column
+a pink circle on the right and a navy rectangle on the left,circle,indigo,navy,meadow,column
+a pink circle positioned high over a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle positioned far beneath a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle immediately to the left of a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle immediately to the right of a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle north of a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle south of a navy rectangle,circle,indigo,navy,ocean,row
+a pink circle west of a navy rectangle,circle,indigo,navy,meadow,column
+a pink circle east of a navy rectangle,circle,indigo,navy,meadow,row
+a teal blazer,blazer,indigo,teal,sunset,center
+a orange blazer,blazer,indigo,orange,sunset,center
+a pink oval,oval,indigo,pink,sunset,center
+a navy oval,oval,indigo,navy,ocean,row
+a red sailboat on the lake,lake,blue,red,ocean,row
+a blue sailboat on the lake,lake,blue,blue,ocean,row
+a crimson flower,flower,indigo,red,sunset,column
+a gold flower,flower,indigo,green,cloudy,row
+two navy stars,star,indigo,navy,sky,row
+five navy stars,star,indigo,indigo,cloudy,row
+two red apples,apple,red,red,meadow,row
+three red apples,apple,red,red,sunset,center
+two sailboats on the ocean,ocean,blue,silver,sunset,row
+four sailboats on the ocean,ocean,blue,silver,sunset,row
+a yellow coat with two black buttons,coat,indigo,yellow,sunset,scattered
+a yellow coat with six black buttons,coat,indigo,yellow,sunset,scattered
+a blue shirt with long sleeves,shirt,indigo,blue,sunset,row
+a blue shirt with short sleeves,shirt,indigo,blue,sunset,row
+a green pleated skirt,skirt,indigo,green,sunset,spiral
+a green striped skirt,skirt,indigo,green,sunset,grid
+a red jacket with round pockets,jacket,indigo,red,paper,row
+a red jacket with square pockets,jacket,indigo,red,sunset,scattered
+a purple wool sweater,sweater,indigo,purple,sunset,spiral
+a purple silk sweater,sweater,indigo,purple,sunset,spiral
+a blue river with a bridge on the left,river,blue,indigo,sky,row
+a blue river with a bridge on the right,river,blue,indigo,sky,row
+a mountain lake at night,mountain,blue,indigo,sunset,row
+a mountain lake at sunrise,sunrise,indigo,blue,sky,scattered
+a waterfall in a pine forest,forest,indigo,green,paper,row
+a windmill in a pine forest,forest,green,indigo,sky,column
+a cabin on the left side of a valley,cabin,indigo,blue,sunset,row
+a cabin on the right side of a valley,cabin,indigo,blue,sunset,row
+a copper violin,apple,blue,violet,sunset,scattered
+a copper trumpet,apple,blue,indigo,sunset,center
+a red tractor,apple,red,red,sunset,center
+a red helicopter,apple,green,indigo,sunset,center
+a yellow tulip,apple,yellow,turquoise,sunset,column
+a yellow lemon,apple,yellow,orange,meadow,column
+a purple octopus,apple,purple,olive,ocean,scattered
+a purple seahorse,apple,purple,green,ocean,row
+Draw a teal circle above a red square.,circle,red,teal,meadow,row
+Put a blue triangle to the right of an orange oval.,triangle,orange,orange,meadow,column
+A pink heart below a navy rectangle.,heart,navy,navy,sunset,circle
+Place a green diamond to the left of a yellow star.,star,indigo,yellow,sunset,grid
+Can you put a crimson hexagon beneath a blue circle?,hexagon,indigo,blue,meadow,circle
+I'd like a purple square just above a teal triangle.,square,purple,teal,meadow,grid
+An orange star on the left and a navy heart on the right.,star,orange,navy,sunset,center
+Draw a red oval with a green rectangle to its left.,oval,green,red,meadow,column
+A yellow circle up top and a purple diamond down below.,circle,indigo,purple,sunset,column
+Put a navy square on the right side of a pink hexagon.,hexagon,indigo,navy,sunset,center
+Make a teal heart with an orange triangle above it.,heart,orange,orange,meadow,circle
+A blue rectangle just left of a crimson star.,star,indigo,blue,sunset,row
+Draw a green oval with a red diamond on its right.,oval,red,red,meadow,grid
+Place a pink star directly over a blue square.,star,indigo,blue,meadow,column
+"A purple triangle to the right of a yellow heart, please.",triangle,indigo,purple,meadow,row
+Draw a navy diamond directly below a teal oval.,oval,navy,teal,meadow,circle
+Put an orange rectangle on top and a green hexagon underneath.,rectangle,orange,green,meadow,grid
+Show a crimson circle on the left of a purple triangle.,circle,purple,purple,meadow,circle
+Let's have a yellow square underneath a red heart.,square,indigo,red,meadow,circle
+Place a blue hexagon on the right and a pink oval on the left.,hexagon,indigo,purple,ocean,column
+Draw a purple heart with a green circle below it.,heart,purple,green,meadow,circle
+A red star with a teal square to its left.,star,indigo,teal,meadow,row
+Put a yellow oval to the left of a navy triangle.,oval,indigo,navy,meadow,column
+An orange diamond at the bottom and a crimson rectangle at the top.,diamond,orange,crimson,sunset,column

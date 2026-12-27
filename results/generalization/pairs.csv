@@ -1,0 +1,21 @@
+family,a,b,subject_a,subject_b,qwen_identical,constant_identical
+color,a teal blazer,a orange blazer,blazer,blazer,0,0
+color,a pink oval,a navy oval,oval,oval,0,0
+color,a red sailboat on the lake,a blue sailboat on the lake,lake,lake,0,0
+color,a crimson flower,a gold flower,flower,flower,0,0
+count,two navy stars,five navy stars,star,star,0,0
+count,two red apples,three red apples,apple,apple,0,0
+count,two sailboats on the ocean,four sailboats on the ocean,ocean,ocean,1,1
+count,a yellow coat with two black buttons,a yellow coat with six black buttons,coat,coat,1,1
+garment,a blue shirt with long sleeves,a blue shirt with short sleeves,shirt,shirt,1,1
+garment,a green pleated skirt,a green striped skirt,skirt,skirt,1,1
+garment,a red jacket with round pockets,a red jacket with square pockets,jacket,jacket,0,1
+garment,a purple wool sweater,a purple silk sweater,sweater,sweater,1,1
+landscape,a blue river with a bridge on the left,a blue river with a bridge on the right,river,river,1,1
+landscape,a mountain lake at night,a mountain lake at sunrise,mountain,sunrise,0,0
+landscape,a waterfall in a pine forest,a windmill in a pine forest,forest,forest,1,1
+landscape,a cabin on the left side of a valley,a cabin on the right side of a valley,cabin,cabin,1,1
+unlisted,a copper violin,a copper trumpet,apple,apple,0,1
+unlisted,a red tractor,a red helicopter,apple,apple,0,1
+unlisted,a yellow tulip,a yellow lemon,apple,apple,0,1
+unlisted,a purple octopus,a purple seahorse,apple,apple,0,1

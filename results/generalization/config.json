@@ -1,0 +1,31 @@
+{
+  "baseline_commit": "9557c7226f53007364c20d5c722258ee4896b83b",
+  "qwen": {
+    "weights": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "temperature": 0,
+    "threads": 3,
+    "plan_max_tokens": 32,
+    "direction_max_tokens": 6
+  },
+  "classifier": {
+    "data": "examples/layout_training.csv",
+    "classes": ["above", "below", "left", "right"],
+    "ridge_penalty": 1.0,
+    "minimum_score_gap": 0.12,
+    "coefficient_decimals": 6,
+    "training_patterns": 40,
+    "randomized": false
+  },
+  "evaluation": {
+    "controlled_and_paired_prompts": "experiments/probes.py",
+    "separate_prompts": "examples/layout_holdout.csv",
+    "render_size": 224,
+    "minimum_fill_pixels": 50,
+    "minimum_separation_pixels_exclusive": 35,
+    "minimum_axis_ratio_exclusive": 2,
+    "diffusion_seed": 42,
+    "diffusion_mode": "framed",
+    "clip_model": "Xenova/clip-vit-base-patch32",
+    "retrieval_model": "Xenova/siglip-base-patch16-224"
+  }
+}

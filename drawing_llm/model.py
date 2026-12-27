@@ -46,6 +46,7 @@ class Model:
         scorer: Callable[[str, Image.Image], float] | None = None,
         seeds: tuple[int, ...] = (42,),
         prefer_geometry: bool = False,
+        layout: Callable[[str], str | None] | None = None,
         tracers: tuple[str, ...] = tuple(TRACERS),
     ):
         if diffusion and not seeds:
@@ -62,6 +63,7 @@ class Model:
         self.scorer = scorer
         self.seeds = seeds
         self.prefer_geometry = prefer_geometry
+        self.layout = layout
         self.tracers = tracers
 
     @classmethod
@@ -72,6 +74,7 @@ class Model:
         direct: Callable[[str], str] | None = None,
         sd_mode: str = "framed",
         include_baseline: bool = False,
+        layout: Callable[[str], str | None] | None = None,
     ) -> "Model":
         """Use exact geometry where possible, then rank diffusion and procedural art."""
         from .clip import ClipScorer
@@ -92,6 +95,7 @@ class Model:
             diffusion=diffusion,
             scorer=ClipScorer(folder),
             prefer_geometry=True,
+            layout=layout,
             baseline=diffusion.baseline if include_baseline else None,
         )
 
@@ -145,6 +149,11 @@ class Model:
         """Generate one SVG. With no scorer, return the first successful route."""
         if self.prefer_geometry and supports_layout(description):
             return draw(description)
+        if self.layout is not None:
+            svg = self.layout(description)
+            if svg is not None:
+                render(svg)
+                return svg
         options = self.candidates(description)
         if self.scorer is None:
             return next(options).svg

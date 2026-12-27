@@ -7,6 +7,7 @@ from PIL import Image
 
 from .clip import ClipScorer
 from .generators import Qwen, SDTurbo
+from .layout import LayoutModel
 from .model import TRACERS, Model
 from .svg import validate_svg
 
@@ -28,7 +29,7 @@ def model_options(parser: argparse.ArgumentParser):
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
 
 
-def load_model(args) -> Model:
+def load_model(args, *, layout=None) -> Model:
     if bool(args.sd_cli) != bool(args.sd_model):
         raise ValueError("Specify both --sd-cli and --sd-model")
     if args.taesd and not args.sd_model:
@@ -45,6 +46,7 @@ def load_model(args) -> Model:
         scorer=ClipScorer(args.clip) if args.clip else None,
         seeds=tuple(args.seeds),
         tracers=tuple(args.tracers),
+        layout=layout,
     )
 
 
@@ -54,6 +56,7 @@ def main():
     draw = commands.add_parser("draw")
     draw.add_argument("prompt")
     draw.add_argument("--models", type=Path, help="Use the recommended local model directory")
+    draw.add_argument("--layout-model", type=Path, help="Optional two-shape direction classifier")
     model_options(draw)
     trace = commands.add_parser("trace")
     trace.add_argument("image", type=Path)
@@ -62,6 +65,7 @@ def main():
         command.add_argument("-o", "--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "draw":
+        layout = LayoutModel.load(args.layout_model) if args.layout_model else None
         if args.models and (
             args.sd_cli
             or args.sd_model
@@ -78,9 +82,10 @@ def main():
                 direct=direct,
                 sd_mode=args.sd_mode,
                 include_baseline=args.include_baseline,
+                layout=layout,
             )
         else:
-            model = load_model(args)
+            model = load_model(args, layout=layout)
         svg = model.predict(args.prompt)
     else:
         vectorize = TRACERS[args.method]

@@ -1,0 +1,11 @@
+family,above,below,left,right
+infix,put @ above @,put @ below @,put @ to the left of @,put @ to the right of @
+infix,@ floats over @,@ floats under @,@ sits left of @,@ sits right of @
+infix,@ appears above @,@ appears beneath @,@ appears left of @,@ appears right of @
+infix,@ is directly over @,@ is directly below @,@ is directly left of @,@ is directly right of @
+fronted,below @ draw @,above @ draw @,right of @ draw @,left of @ draw @
+fronted,just below @ place @,just above @ place @,just right of @ place @,just left of @ place @
+fronted,under @ there is @,over @ there is @,to the right of @ there is @,to the left of @ there is @
+separated,@ at top with @ at bottom,@ at bottom with @ at top,@ at left with @ at right,@ at right with @ at left
+separated,@ on top then @ below,@ on bottom then @ above,@ on left then @ on right,@ on right then @ on left
+separated,show @ on the top and @ underneath,show @ on the bottom and @ overhead,show @ on the left and @ opposite,show @ on the right and @ opposite

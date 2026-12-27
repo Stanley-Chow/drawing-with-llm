@@ -6,6 +6,8 @@ Generate a small SVG from an English description. This project compares two ways
 
 The captions show CLIP similarity and SVG bytes. On the 12 development prompts, independent SigLIP retrieval rose from 2/12 for the original Qwen to 11/12 for the constrained decoder and 12/12 for the scene planner. See the [comparison, training-set results and failure cases](results/v2/README.md) and the [original experiments](results/README.md). All scores are local proxies.
 
+**Generalization audit.** A fixed plan achieved the same retrieval counts as Qwen with the same compiler. On a separate 24-prompt spatial test, the original scene planner placed the colors correctly 15 times. A [140-weight layout classifier](drawing_llm/layout.py) succeeded 20 times and deferred four. See the [controlled tests, failure examples and training instructions](results/generalization/README.md).
+
 ## Quick start
 
 Use Python 3.10 or newer. These examples assume an activated virtual environment and a shell in the repository root.
@@ -14,6 +16,7 @@ Use Python 3.10 or newer. These examples assume an activated virtual environment
 python -m pip install -e ".[dev]"
 python -m drawing_llm draw "a purple forest at dusk" -o runs/forest.svg
 python -m drawing_llm draw "three yellow triangles on a black background" -o runs/shapes.svg
+python -m drawing_llm draw "below a crimson triangle is a teal square" --layout-model results/generalization/layout.json -o runs/layout.svg
 python -m pytest -q
 ```
 

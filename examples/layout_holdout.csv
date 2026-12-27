@@ -1,0 +1,25 @@
+description,expected,first,second
+"Draw a teal circle above a red square.",above,teal,red
+"Put a blue triangle to the right of an orange oval.",right,blue,orange
+"A pink heart below a navy rectangle.",below,pink,navy
+"Place a green diamond to the left of a yellow star.",left,green,yellow
+"Can you put a crimson hexagon beneath a blue circle?",below,crimson,blue
+"I'd like a purple square just above a teal triangle.",above,purple,teal
+"An orange star on the left and a navy heart on the right.",left,orange,navy
+"Draw a red oval with a green rectangle to its left.",right,red,green
+"A yellow circle up top and a purple diamond down below.",above,yellow,purple
+"Put a navy square on the right side of a pink hexagon.",right,navy,pink
+"Make a teal heart with an orange triangle above it.",below,teal,orange
+"A blue rectangle just left of a crimson star.",left,blue,crimson
+"Draw a green oval with a red diamond on its right.",left,green,red
+"Place a pink star directly over a blue square.",above,pink,blue
+"A purple triangle to the right of a yellow heart, please.",right,purple,yellow
+"Draw a navy diamond directly below a teal oval.",below,navy,teal
+"Put an orange rectangle on top and a green hexagon underneath.",above,orange,green
+"Show a crimson circle on the left of a purple triangle.",left,crimson,purple
+"Let's have a yellow square underneath a red heart.",below,yellow,red
+"Place a blue hexagon on the right and a pink oval on the left.",right,blue,pink
+"Draw a purple heart with a green circle below it.",above,purple,green
+"A red star with a teal square to its left.",right,red,teal
+"Put a yellow oval to the left of a navy triangle.",left,yellow,navy
+"An orange diamond at the bottom and a crimson rectangle at the top.",below,orange,crimson
